@@ -895,6 +895,11 @@
           "enabled": true
         },
         {
+          "id": "spacer",
+          "enabled": true,
+          "size": 10
+        },
+        {
           "id": "sysmon",
           "enabled": true,
           "popout": "processes",
@@ -911,17 +916,25 @@
               "device": "memory",
               "graph": false,
               "on": true,
-              "percent": false,
               "vals": [
                 "used",
                 "swap"
+              ]
+            },
+            {
+              "device": "gpu:0000:01:00.0",
+              "graph": false,
+              "on": true,
+              "vals": [
+                "usage"
               ]
             }
           ],
           "separator": "gap",
           "style": "graph",
           "overflowMode": "section",
-          "label": "none"
+          "label": "none",
+          "colorMode": "primary"
         },
         {
           "id": "controlCenterButton",
