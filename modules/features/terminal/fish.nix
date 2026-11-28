@@ -88,7 +88,7 @@
                   echo "Usage: run <package> [<args>...]"
                   return 1
                 end
-                nix run nixpkgs#$argv[1] -- $argv[2..-1]
+                rom run nixpkgs#$argv[1] -- $argv[2..-1]
               '';
             runu =
               # fish
@@ -97,7 +97,7 @@
                   echo "Usage: runu <package> [<args>...]"
                   return 1
                 end
-                NIXPKGS_ALLOW_UNFREE=1 nix run --impure nixpkgs#$argv[1] -- $argv[2..-1]
+                NIXPKGS_ALLOW_UNFREE=1 rom run --impure nixpkgs#$argv[1] -- $argv[2..-1]
               '';
             shell =
               # fish
@@ -110,7 +110,7 @@
                 for pkg in $argv
                   set -a pkgs nixpkgs#$pkg
                 end
-                rom shell $pkgs --command fish
+                rom shell $pkgs -- --command fish
               '';
             shellu =
               # fish
@@ -123,7 +123,7 @@
                 for pkg in $argv
                   set -a pkgs nixpkgs#$pkg
                 end
-                NIXPKGS_ALLOW_UNFREE=1 rom shell --impure $pkgs --command fish
+                NIXPKGS_ALLOW_UNFREE=1 rom shell --impure $pkgs -- --command fish
               '';
           };
           interactiveShellInit =

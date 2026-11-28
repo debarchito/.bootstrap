@@ -147,7 +147,6 @@ in
             inherit (pkgs)
               android-tools
               aseprite
-              blender
               bottles
               calculate-hash-section
               duckdb

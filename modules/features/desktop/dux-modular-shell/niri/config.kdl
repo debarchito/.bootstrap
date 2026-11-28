@@ -1,13 +1,15 @@
 // THIS CONFIG IS NOT PORTABLE OUTSIDE DANK-MATERIAL-SHELL!
 include optional=true "dms/alttab.kdl"
+include optional=true "dms/animations.kdl"
 include optional=true "dms/binds.kdl"
+include optional=true "dms/binds-next.kdl"
 include optional=true "dms/colors.kdl"
 include optional=true "dms/cursor.kdl"
-include optional=true "dms/layout.kdl"
 include optional=true "dms/input.kdl"
+include optional=true "dms/layout.kdl"
 include optional=true "dms/outputs.kdl"
-include optional=true "dms/wpblur.kdl"
 include optional=true "dms/windowrules.kdl"
+include optional=true "dms/wpblur.kdl"
 include optional=true "matugen/base.kdl"
 include optional=true "matugen/cursor-theme.kdl"
 environment {

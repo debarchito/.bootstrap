@@ -22,19 +22,29 @@
           hash = "sha256-WzO1HbXawfdBcrRJ63Zbl3jfTb3LFk2TCpR9jLNHZlY=";
         };
       };
+      reaperUnwrapped = pkgs.reaper.overrideAttrs (oldAttrs: {
+        version = version.value;
+        src = pkgs.fetchurl {
+          inherit (sources.${system}) url hash;
+        };
+        patchelfFlags = (oldAttrs.patchelfFlags or [ ]) ++ [
+          "--page-size"
+          "2097152"
+        ];
+      });
     in
     {
       packages = lib.optionalAttrs (sources ? ${system}) {
-        reaper = pkgs.reaper.overrideAttrs (oldAttrs: {
-          version = version.value;
-          src = pkgs.fetchurl {
-            inherit (sources.${system}) url hash;
-          };
-          patchelfFlags = (oldAttrs.patchelfFlags or [ ]) ++ [
-            "--page-size"
-            "2097152"
-          ];
-        });
+        reaper = pkgs.symlinkJoin {
+          name = "reaper-${version.value}";
+          paths = [ reaperUnwrapped ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          postBuild = ''
+            wrapProgram $out/bin/reaper \
+              --prefix LD_LIBRARY_PATH : "${pkgs.pipewire.jack}/lib"
+          '';
+          inherit (reaperUnwrapped) meta;
+        };
       };
     };
 }

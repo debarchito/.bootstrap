@@ -169,9 +169,9 @@
   "motionDuration": 1,
   "tooltipSurfaceColor": "s",
   "switchStateIcons": true,
-  "blurBorderEnabled": false,
+  "blurBorderEnabled": true,
   "blurBorderColor": "primary",
-  "blurBorderOpacity": 0.85,
+  "blurBorderOpacity": 0.5,
   "wallpaperFillMode": "Stretch",
   "weatherEnabled": false,
   "fontFamily": "Poppins",
@@ -283,6 +283,26 @@
   ],
   "widgetColorMode": "default",
   "niriLayoutRadiusOverride": 5,
+  "compositorAnimationPreset": "material",
+  "compositorAnimationSlowdown": 0.7,
+  "compositorAnimationOverrides": {
+    "workspace": {
+      "duration": 400,
+      "bounce": 15
+    },
+    "open": {
+      "duration": 400,
+      "bounce": 20
+    },
+    "movement": {
+      "duration": 400,
+      "bounce": 20
+    },
+    "popups": {
+      "duration": 400,
+      "bounce": 40
+    }
+  },
   "mouseAccelProfile": "adaptive",
   "touchpadAccelProfile": "adaptive",
   "showWeekNumber": true,
