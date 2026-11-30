@@ -155,6 +155,7 @@ in
               gimp
               gnome-network-displays
               krita
+              ladybird
               niri-bibata-cursor-writer
               nix-alien
               nix-prefetch-github

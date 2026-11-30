@@ -25,6 +25,9 @@ menu:
   - key: b
     desc: Browser
     submenu:
+      - key: b
+        desc: Ladybird
+        cmd: Ladybird
       - key: h
         desc: Helium
         cmd: helium

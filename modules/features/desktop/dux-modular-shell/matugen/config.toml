@@ -83,6 +83,7 @@ colors_to_compare = [
   { name = "pink", color = "#F06292" },
   { name = "pink", color = "#FFB0CB" },
   { name = "teal", color = "#16A085" },
+  { name = "teal", color = "#006765" },
   { name = "white", color = "#E4E4E4" },
   { name = "yellow", color = "#F9BD30" },
   { name = "yellow", color = "#ffe17b" },

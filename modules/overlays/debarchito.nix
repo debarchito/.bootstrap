@@ -36,6 +36,7 @@
             generate
             helium
             helix
+            ladybird
             neuralrack
             niri-bibata-cursor-writer
             nix-output-monitor

@@ -296,14 +296,17 @@ binds {
     Mod+Space repeat=false hotkey-overlay-title="Toggle Spotlight Bar Launcher" {
         spawn "dms" "ipc" "spotlight-bar" "toggle"
     }
-    Mod+Ctrl+L repeat=false hotkey-overlay-title="Toggle Lock Screen" {
-        spawn "dms" "ipc" "lock" "lock"
-    }
     Mod+Shift+M repeat=false hotkey-overlay-title="Toggle Light/Dark Theme" {
         spawn "dms" "ipc" "call" "theme" "toggle"
     }
     Mod+Shift+N repeat=false hotkey-overlay-title="Toggle Night Mode" {
         spawn "dms" "ipc" "night" "toggle"
+    }
+    Mod+Ctrl+L repeat=false hotkey-overlay-title="Toggle Lock Screen" {
+        spawn "dms" "ipc" "lock" "lock"
+    }
+    Mod+Alt+R repeat=false hotkey-overlay-title="Restart DMS" {
+        spawn "dms" "restart"
     }
     XF86AudioLowerVolume allow-when-locked=true repeat=false {
         spawn "dms" "ipc" "audio" "decrement" "5"

@@ -724,8 +724,7 @@
       "date": true,
       "seconds": true,
       "numbers": true,
-      "style": "analog",
-      "tone": ""
+      "style": "analog"
     },
     "calendar": {
       "weekends": true
@@ -977,7 +976,8 @@
         {
           "id": "battery",
           "enabled": true,
-          "batteryStyle": "solid"
+          "batteryStyle": "solid",
+          "batteryDirection": "horizontal"
         }
       ],
       "spacing": 0,
@@ -1021,7 +1021,7 @@
       "iconScale": 1,
       "useOverlayLayer": false,
       "hoverPopouts": false,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": false,
       "attachToScreenEdge": false,
@@ -1152,7 +1152,8 @@
           "showBatteryPowerDischarging": false,
           "batteryStyle": "solid",
           "showBatteryPercent": true,
-          "overflowMode": "section"
+          "overflowMode": "section",
+          "batteryDirection": "horizontal"
         }
       ],
       "spacing": 0,
@@ -1196,7 +1197,7 @@
       "iconScale": 1,
       "useOverlayLayer": false,
       "hoverPopouts": false,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": false,
       "attachToScreenEdge": false,
@@ -1272,5 +1273,5 @@
   "frameLauncherEmergeSide": "top",
   "frameLauncherArcExtender": true,
   "frameLauncherEdgeHover": false,
-  "configVersion": 49
+  "configVersion": 50
 }
