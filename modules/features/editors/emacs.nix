@@ -50,6 +50,7 @@
                 olivetti
                 orderless
                 org-appear
+                org-roam
                 org-modern
                 proof-general
                 scala-ts-mode

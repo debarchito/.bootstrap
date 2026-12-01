@@ -89,7 +89,7 @@
 ;; Org mode.
 (use-package org
   :custom
-  (org-directory "~/org")
+  (org-directory "~/Documents/org")
   (org-default-notes-file (expand-file-name "inbox.org" org-directory))
   (org-agenda-files (list org-directory))
   (org-hide-emphasis-markers t)
@@ -114,6 +114,22 @@
 (use-package olivetti
   :hook (org-mode . olivetti-mode)
   :custom (olivetti-body-width 90))
+
+;; Linked notes.
+(use-package org-roam
+  :custom
+  (org-roam-directory (expand-file-name "roam" org-directory))
+  (org-roam-completion-everywhere t)
+  :config
+  (org-roam-db-autosync-mode 1))
+
+(define-prefix-command 'my/roam-map)
+(define-key my/roam-map (kbd "f") #'org-roam-node-find)
+(define-key my/roam-map (kbd "i") #'org-roam-node-insert)
+(define-key my/roam-map (kbd "l") #'org-roam-buffer-toggle)
+(define-key my/roam-map (kbd "c") #'org-roam-capture)
+(define-key my/roam-map (kbd "t") #'org-roam-tag-add)
+(define-key my/roam-map (kbd "a") #'org-roam-alias-add)
 
 (add-hook 'org-mode-hook
           (lambda ()
@@ -296,6 +312,7 @@
    '("e" . eglot-rename)
    '("f" . consult-fd)
    '("k" . eldoc-doc-buffer)
+   '("n" . my/roam-map)
    '("p" . consult-ripgrep)
    '("r" . xref-find-references)
    '("s" . consult-buffer)
