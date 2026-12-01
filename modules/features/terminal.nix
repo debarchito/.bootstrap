@@ -1,4 +1,10 @@
+{ lib, inputs, ... }:
 {
+  flake-file.inputs.hunk = {
+    url = lib.mkDefault "github:modem-dev/hunk";
+    inputs.nixpkgs.follows = lib.mkDefault "nixpkgs";
+  };
+
   flake.modules.homeManager.options-terminal =
     {
       lib,
@@ -7,6 +13,10 @@
       ...
     }:
     {
+      imports = [
+        inputs.hunk.homeManagerModules.default
+      ];
+
       options.terminal = lib.mkOption {
         type = lib.types.submodule {
           options = {
@@ -87,6 +97,12 @@
 
             gpg.enable = true;
 
+            hunk = {
+              enable = true;
+              enableGitIntegration = true;
+              enableJujutsuIntegration = true;
+            };
+
             jujutsu = {
               enable = true;
               settings = {
@@ -156,7 +172,6 @@
               jc
               koji
               libqalculate
-              lumen
               numbat
               oyui
               sd

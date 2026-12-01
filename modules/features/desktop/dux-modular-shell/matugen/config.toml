@@ -55,6 +55,10 @@ output_path = "~/.config/fish/conf.d/matugen.fish"
 input_path = "~/.config/matugen/templates/helix/matugen.toml"
 output_path = "~/.config/helix/themes/matugen.toml"
 
+[templates.hunk]
+input_path = "~/.config/matugen/templates/hunk/matugen.toml"
+output_path = "~/.config/hunk/config.toml"
+
 [templates.kdeglobals]
 input_path = "~/.config/matugen/templates/kdeglobals/matugen"
 output_path = "~/.config/kdeglobals"

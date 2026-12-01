@@ -44,8 +44,8 @@
         let
           dankPlugins = {
             calculator = {
-              rev = "a27b80ad8c3dd42da11af83461674fb362817515";
-              hash = "sha256-fw5ySERKzK4iSzZhneIp06zFCP1FnxscbI/COzmPAGQ=";
+              rev = "de63b2a40b823d6c08fb17dcf772251cf697e1e6";
+              hash = "sha256-F03y+758ISswbJ4SquIza4yD4dvgSVQTe/YFeB0MWIg=";
             };
             commandRunner = {
               rev = "ea59490eede60d7dc87697b670f1eccc6ad54593";
@@ -68,8 +68,8 @@
           officialDMSRepository = pkgs.fetchFromGitHub {
             owner = "debarchito";
             repo = "dux-plugins";
-            rev = "a486ffcf15f81d578710fae31d6129b3a210d3f5";
-            hash = "sha256-9JQCQBKdGr+t1lzYttda/NUXdyGA2oq7CSE/3nHkWdE=";
+            rev = "b493ea1cc5e1bf0e2929589ae5a0815f7caaf519";
+            hash = "sha256-Y8vBTGanLtpcCz9TXgMAvzudpTLszns1dobw/cCr7UA=";
           };
 
           officialDMSPlugins = [

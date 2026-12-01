@@ -276,7 +276,7 @@
   "currentThemeCategory": "dynamic",
   "matugenScheme": "scheme-tonal-spot",
   "matugenSourceMode": "dominant",
-  "matugenSpec": "dms",
+  "matugenSpec": "2025",
   "popupTransparency": 0.85,
   "dmsWindowsFloatingSeeded": [
     "niri"
