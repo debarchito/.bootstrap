@@ -99,9 +99,6 @@
           programs = {
             dank-material-shell = {
               enable = true;
-              package = (inputs.dms.lib.mkDmsShell pkgs).overrideAttrs {
-                vendorHash = "sha256-xbuXniDsdGZU41t34ar5tJvzK2LNgABwQJx5UIGSNkg=";
-              };
               niri.includes.enable = false;
               plugins =
                 (lib.mapAttrs (name: value: {
