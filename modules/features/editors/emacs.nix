@@ -65,6 +65,12 @@
           client.enable = true;
         };
 
+        home.packages = builtins.attrValues {
+          inherit (pkgs)
+            rassumfrassum
+            ;
+        };
+
         "xdg".configFile = {
           "emacs/init.el".source = ./emacs/init.el;
           "emacs/early-init.el".source = ./emacs/early-init.el;

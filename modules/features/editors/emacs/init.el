@@ -226,23 +226,62 @@
     (ignore-errors (eglot-format-buffer))))
 
 (defun my/eglot-setup-managed-hooks ()
-  (add-hook 'before-save-hook #'my/eglot-format-buffer-on-save nil t))
+  (when (eglot-server-capable :documentFormattingProvider)
+    (add-hook 'before-save-hook #'my/eglot-format-buffer-on-save nil t)))
+
+;; Spell checking support.
+(defun my/with-codebook (&rest command)
+  (lambda (&rest _)
+    (if (and command (executable-find (car command)))
+        (append '("rass" "--") command '("--" "codebook-lsp" "serve"))
+      (list "codebook-lsp" "serve"))))
+
+(defconst my/language-servers
+  '((((c-ts-mode :language-id "c")) "clangd")
+    (((c++-ts-mode :language-id "cpp")) "clangd")
+    (((rust-ts-mode :language-id "rust")) "rust-analyzer")
+    (((go-ts-mode :language-id "go")) "gopls")
+    (((java-ts-mode :language-id "java")) "jdtls")
+    (((scala-ts-mode :language-id "scala")) "metals")
+    (((clojure-ts-mode :language-id "clojure")) "clojure-lsp")
+    (((haskell-mode :language-id "haskell")) "haskell-language-server-wrapper" "--lsp")
+    (((neocaml-mode :language-id "ocaml")
+      (neocaml-interface-mode :language-id "ocaml.interface")) "ocamllsp")
+    (((coq-mode :language-id "coq")) "coq-lsp")
+    (((elixir-ts-mode :language-id "elixir")
+      (heex-ts-mode :language-id "phoenix-heex")) "expert")
+    (((python-ts-mode :language-id "python")) "basedpyright-langserver" "--stdio")
+    (((lua-ts-mode :language-id "lua")) "lua-language-server")
+    (((nix-ts-mode :language-id "nix")) "nixd")
+    (((nu-ts-mode :language-id "nushell")) "nu" "--lsp")
+    (((fish-mode :language-id "fish")) "fish-lsp" "start" "--stdio")
+    (((bash-ts-mode :language-id "shellscript")) "bash-language-server" "start")
+    (((js-ts-mode :language-id "javascript")
+      (typescript-ts-mode :language-id "typescript")
+      (tsx-ts-mode :language-id "typescriptreact")) "typescript-language-server" "--stdio")
+    (((astro-ts-mode :language-id "astro")) "astro-ls" "--stdio")
+    (((svelte-mode :language-id "svelte")) "svelteserver" "--stdio")
+    (((html-ts-mode :language-id "html")
+      (mhtml-ts-mode :language-id "html")) "vscode-html-language-server" "--stdio")
+    (((css-ts-mode :language-id "css")) "vscode-css-language-server" "--stdio")
+    (((json-ts-mode :language-id "json")) "vscode-json-language-server" "--stdio")
+    (((toml-ts-mode :language-id "toml")) "taplo" "lsp" "stdio")
+    (((yaml-ts-mode :language-id "yaml")) "yaml-language-server" "--stdio")
+    (((cmake-ts-mode :language-id "cmake")) "cmake-language-server")
+    (((dockerfile-ts-mode :language-id "dockerfile")) "docker-langserver" "--stdio")))
 
 (use-package eglot
-  :hook ((prog-mode . eglot-ensure)
+  :hook (((prog-mode text-mode conf-mode) . eglot-ensure)
          (eglot-managed-mode . my/eglot-setup-managed-hooks))
   :custom
   (eglot-sync-connect nil)
   :config
-  (add-to-list 'eglot-server-programs '(astro-ts-mode                 . ("astro-ls" "--stdio")))
-  (add-to-list 'eglot-server-programs '(coq-mode                      . ("coq-lsp")))
-  (add-to-list 'eglot-server-programs '((elixir-ts-mode heex-ts-mode) . ("expert")))
-  (add-to-list 'eglot-server-programs '(fish-mode                     . ("fish-lsp" "start" "--stdio")))
-  (add-to-list 'eglot-server-programs '(nix-ts-mode                   . ("nixd")))
-  (add-to-list 'eglot-server-programs '(nu-ts-mode                    . ("nu" "--lsp")))
-  (add-to-list 'eglot-server-programs '(python-ts-mode                . ("basedpyright-langserver" "--stdio")))
-  (add-to-list 'eglot-server-programs '(scala-ts-mode                 . ("metals")))
-  (add-to-list 'eglot-server-programs '(svelte-mode                   . ("svelteserver" "--stdio"))))
+  (add-to-list 'eglot-server-programs
+               (cons '(prog-mode text-mode conf-mode) (my/with-codebook))
+               t)
+  (pcase-dolist (`(,modes . ,command) my/language-servers)
+    (add-to-list 'eglot-server-programs
+                 (cons modes (apply #'my/with-codebook command)))))
 
 ;; OCaml-specific eglot setup.
 (use-package ocaml-eglot
@@ -320,7 +359,9 @@
    '("x" . kill-current-buffer)
    '("=" . eglot-format)
    '("/" . flash-jump)
-   '("?" . meow-cheatsheet))
+   '("?" . meow-cheatsheet)
+   '("]" . flymake-goto-next-error)
+   '("[" . flymake-goto-prev-error))
 
   (meow-normal-define-key
    '("0" . meow-expand-0)

@@ -20,6 +20,12 @@
                     set templates \
                         'https://github.com/imputnet/helium-linux/releases/download/''${version}/helium-''${version}-x86_64.AppImage' \
                         'https://github.com/imputnet/helium-linux/releases/download/''${version}/helium-''${version}-arm64.AppImage'
+                        
+                case ladybird
+                    set architectures x86_64-linux aarch64-linux
+                    set templates \
+                        'https://download.ladybird.org/linux/''${version}/ladybird-''${version}-Linux-x86_64.AppImage' \
+                        'https://download.ladybird.org/linux/''${version}/ladybird-''${version}-Linux-aarch64.AppImage'
 
                 case tone3000
                     set architectures x86_64-linux aarch64-linux

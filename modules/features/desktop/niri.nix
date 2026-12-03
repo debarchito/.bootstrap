@@ -10,10 +10,6 @@
       inputs.nixpkgs.follows = lib.mkDefault "nixpkgs";
       inputs.niri-unstable.follows = lib.mkDefault "niri-source";
     };
-    xwayland-satellite = {
-      url = lib.mkDefault "github:Supreeeme/xwayland-satellite";
-      inputs.nixpkgs.follows = lib.mkDefault "nixpkgs";
-    };
   };
 
   flake.modules.nixos.options-desktop =
@@ -26,7 +22,6 @@
       config = lib.mkIf config.desktop.niri.enable {
         nixpkgs.overlays = [
           inputs.niri.overlays.niri
-          inputs.xwayland-satellite.overlays.default
         ];
 
         programs = {
