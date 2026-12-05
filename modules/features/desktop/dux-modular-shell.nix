@@ -56,8 +56,8 @@
               hash = "sha256-pTXb+f5mHgRkfLHlXrp/QJXP8156VgzQ13kXv8a0rto=";
             };
             niriWindows = {
-              rev = "411d5ee9f7707029f4c12c824ec3b24ca6756a0d";
-              hash = "sha256-+Ju8cbw1yWWW2K2Gpl7nTdkjINqXBD4ktl5g8OhuIEg=";
+              rev = "92855e83c70ba8f5134b3c56fae5b97d0ae7587f";
+              hash = "sha256-aN5O9gJYJm1exNCeBkpqGOfnybf7HryZdyHLGoEE0P4=";
             };
             webSearch = {
               rev = "8ec42a2dff96b94cdd0d40b57c1acd815c15079a";
@@ -68,8 +68,8 @@
           officialDMSRepository = pkgs.fetchFromGitHub {
             owner = "debarchito";
             repo = "dux-plugins";
-            rev = "b493ea1cc5e1bf0e2929589ae5a0815f7caaf519";
-            hash = "sha256-Y8vBTGanLtpcCz9TXgMAvzudpTLszns1dobw/cCr7UA=";
+            rev = "f1a7714d97cca1da09d08ab488499a8d8a23794c";
+            hash = "sha256-xdrjkkaByuyUFypgMLKdKs+9y0RdzqI1JTeUnx1lqp4=";
           };
 
           officialDMSPlugins = [
