@@ -19,7 +19,7 @@
                 ];
                 outputHashAlgo = "sha256";
                 outputHashMode = "flat";
-                outputHash = "sha256-yR8fQOr5K9vM9PkGKX1Umikd6jfwNvslmgQyb2CrW7I=";
+                outputHash = "sha256-jdwTk4LDQbZC/DpGi6gQpJzmLg+02OLYDKooEXo3nrE=";
               }
               ''
                 curl --compressed -fsSL -A "NUSspliBuilder/2.2" "https://napi.v10lator.de/db?t=go" -o "$out"

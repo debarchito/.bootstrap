@@ -274,9 +274,9 @@
     }
   ],
   "currentThemeCategory": "dynamic",
-  "matugenScheme": "scheme-tonal-spot",
+  "matugenScheme": "scheme-vibrant",
   "matugenSourceMode": "dominant",
-  "matugenSpec": "2025",
+  "matugenSpec": "2021",
   "popupTransparency": 0.85,
   "dmsWindowsFloatingSeeded": [
     "niri"
@@ -740,11 +740,11 @@
     }
   },
   "wellbeingBreaksEnabled": true,
-  "wellbeingBreakInterval": 60,
-  "wellbeingBreakDuration": 60,
-  "wellbeingBreaksBeforeLong": 1,
-  "wellbeingLongBreakDuration": 15,
-  "wellbeingBreakWarning": 15,
+  "wellbeingBreakInterval": 30,
+  "wellbeingBreakDuration": 30,
+  "wellbeingBreaksBeforeLong": 2,
+  "wellbeingLongBreakDuration": 10,
+  "wellbeingBreakWarning": 10,
   "networkPreference": "wifi",
   "iconThemeDark": "Papirus-Dark",
   "iconThemeLight": "Papirus-Light",

@@ -260,8 +260,8 @@
           file.".librewolf/default/chrome".source = pkgs.fetchFromGitHub {
             owner = "debarchito";
             repo = "parfait";
-            rev = "733d5c8990ecdea0f7c9cb768f70c6836d8eb7b6";
-            hash = "sha256-Y23lhRaFS2Y1xnmMPbv4pUvoAfRYczOi2RAPYSRDXu0=";
+            rev = "9b3dcadc1af4a3618847e957513d11e1ad5d8021";
+            hash = "sha256-eUrFt/6vVD14Iy4suJGit5XnawXQCAt+emn5n18h+IY=";
           };
           activation.pywalfox-native-install-librewolf =
             lib.hm.dag.entryAfter [ "writeBoundary" ]

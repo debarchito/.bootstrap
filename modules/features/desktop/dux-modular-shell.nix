@@ -48,28 +48,28 @@
               hash = "sha256-F03y+758ISswbJ4SquIza4yD4dvgSVQTe/YFeB0MWIg=";
             };
             commandRunner = {
-              rev = "ea59490eede60d7dc87697b670f1eccc6ad54593";
-              hash = "sha256-EmYYvPvSwG7ELTgRS6tcVEqFgyk8uYiB491Gp7nkPvs=";
+              rev = "15975a120e36788b072bfee43ebe3edff1502f4f";
+              hash = "sha256-3lIvO2Zr1l5TCFZV/AmnL7CiApb2JHA4OXLT5l/eSk0=";
             };
             emojiLauncher = {
               rev = "cd7bbba76c0d9b8da65337de5125659846e1ce5c";
               hash = "sha256-pTXb+f5mHgRkfLHlXrp/QJXP8156VgzQ13kXv8a0rto=";
             };
             niriWindows = {
-              rev = "411d5ee9f7707029f4c12c824ec3b24ca6756a0d";
-              hash = "sha256-+Ju8cbw1yWWW2K2Gpl7nTdkjINqXBD4ktl5g8OhuIEg=";
+              rev = "92855e83c70ba8f5134b3c56fae5b97d0ae7587f";
+              hash = "sha256-aN5O9gJYJm1exNCeBkpqGOfnybf7HryZdyHLGoEE0P4=";
             };
             webSearch = {
-              rev = "8ec42a2dff96b94cdd0d40b57c1acd815c15079a";
-              hash = "sha256-S1A50s7cKE0NuidC+x589wIxqGA6JW8GrCVEkCddMQs=";
+              rev = "b4af103bb915c90eeb28a50de27389e461355a23";
+              hash = "sha256-epMVmRfYyOKKnhdPQqcnsogX0H7hv42FNhzGvgQCcZM=";
             };
           };
 
           officialDMSRepository = pkgs.fetchFromGitHub {
             owner = "debarchito";
             repo = "dux-plugins";
-            rev = "b493ea1cc5e1bf0e2929589ae5a0815f7caaf519";
-            hash = "sha256-Y8vBTGanLtpcCz9TXgMAvzudpTLszns1dobw/cCr7UA=";
+            rev = "f1a7714d97cca1da09d08ab488499a8d8a23794c";
+            hash = "sha256-xdrjkkaByuyUFypgMLKdKs+9y0RdzqI1JTeUnx1lqp4=";
           };
 
           officialDMSPlugins = [

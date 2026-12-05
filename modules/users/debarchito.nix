@@ -151,6 +151,7 @@ in
               calculate-hash-section
               duckdb
               ffmpeg
+              libreoffice-qt
               generate
               gimp
               gnome-network-displays
@@ -264,9 +265,6 @@ in
               map ctrl+shift+enter launch --type=window --cwd=current fish
             '';
         };
-
-        # terminal.common.enable -> helix.enable
-        helix.defaultEditor = true;
 
         home-manager.enable = true;
 

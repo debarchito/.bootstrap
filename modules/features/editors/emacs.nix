@@ -30,18 +30,21 @@
             }
             ++ builtins.attrValues {
               inherit (epkgs)
-                astro-ts-mode
                 cape
                 clojure-ts-mode
                 consult
                 corfu
+                diff-hl
                 eat
+                embark
+                embark-consult
                 envrc
                 fish-mode
                 flash
                 haskell-mode
                 indent-bars
                 kdl-mode
+                marginalia
                 meow
                 neocaml
                 nix-ts-mode
@@ -49,20 +52,43 @@
                 ocaml-eglot
                 olivetti
                 orderless
-                org-appear
-                org-roam
                 org-modern
+                org-roam
                 proof-general
                 scala-ts-mode
-                svelte-mode
+                surround
+                vc-jj
                 vertico
                 ;
-            };
+            }
+            ++ [
+              (epkgs.melpaBuild {
+                pname = "consult-jj";
+                version = "0.1.0";
+                src = pkgs.fetchFromGitHub {
+                  owner = "lanceberge";
+                  repo = "consult-jj";
+                  rev = "0841a0779d64720dd3acf6a32e5094d0c40459b5";
+                  hash = "sha256-VXDU/NYAgOFPLd1RJwKdJX8osM0tWjxe4GNJa9yTnxg=";
+                };
+                files = ''(:defaults "extensions/consult-jj-embark.el" "extensions/consult-jj-diff-hl.el" "extensions/consult-jj-marginalia.el")'';
+                packageRequires = builtins.attrValues {
+                  inherit (epkgs)
+                    consult
+                    diff-hl
+                    embark
+                    marginalia
+                    vc-jj
+                    ;
+                };
+              })
+            ];
         };
 
         services.emacs = {
           enable = true;
           client.enable = true;
+          defaultEditor = true;
         };
 
         home.packages = builtins.attrValues {
