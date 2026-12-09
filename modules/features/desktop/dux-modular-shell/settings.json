@@ -826,7 +826,6 @@
       "all"
     ]
   },
-  "displayPreviousRefreshModes": {},
   "connectedFrameBarStyleBackups": {
     "default": {
       "shadowIntensity": 12,
@@ -916,15 +915,6 @@
           "enabled": true,
           "trayUseInlineExpansion": false,
           "trayPopupSingleLine": true
-        },
-        {
-          "id": "dankKDEConnect",
-          "enabled": true
-        },
-        {
-          "id": "spacer",
-          "enabled": true,
-          "size": 10
         },
         {
           "id": "sysmon",
@@ -1286,5 +1276,5 @@
   "frameLauncherEmergeSide": "top",
   "frameLauncherArcExtender": true,
   "frameLauncherEdgeHover": false,
-  "configVersion": 50
+  "configVersion": 51
 }
