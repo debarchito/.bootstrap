@@ -83,6 +83,7 @@ colors_to_compare = [
   { name = "green", color = "#b5ce9f" },
   { name = "indigo", color = "#5C6BC0" },
   { name = "nordic", color = "#81A1C1" },
+  { name = "nordic", color = "#0d618c" },
   { name = "palebrown", color = "#D1BFAE" },
   { name = "pink", color = "#F06292" },
   { name = "pink", color = "#FFB0CB" },

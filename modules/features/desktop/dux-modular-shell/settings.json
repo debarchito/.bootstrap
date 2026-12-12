@@ -180,7 +180,7 @@
   "textRenderType": 0,
   "lockScreenShowWeather": false,
   "lockScreenWallpaperFillMode": "Fill",
-  "lockScreenFontFamily": "Poppins",
+  "lockScreenFontFamily": "",
   "powerActionHoldDuration": 0.25,
   "powerMenuActions": [
     "lock",
@@ -274,10 +274,12 @@
     }
   ],
   "currentThemeCategory": "dynamic",
-  "matugenScheme": "scheme-vibrant",
+  "matugenScheme": "scheme-tonal-spot",
   "matugenSourceMode": "dominant",
-  "matugenSpec": "2021",
+  "matugenSpec": "dms",
   "popupTransparency": 0.85,
+  "floatingWindowTitleBars": true,
+  "settingsWindowLayout": "integrated",
   "dmsWindowsFloatingSeeded": [
     "niri"
   ],
@@ -545,8 +547,11 @@
   },
   "niriOverviewOverlayEnabled": true,
   "niriOverviewLauncherStyle": "spotlight",
-  "dankLauncherV2Size": "compact",
+  "dankLauncherV2Size": "micro",
   "dankLauncherV2ShowSourceBadges": false,
+  "dankLauncherV2ShowAppIcons": true,
+  "dankLauncherV2ShowAppDescriptions": true,
+  "dankLauncherV2BorderEnabled": false,
   "dankLauncherV2ShowFooter": false,
   "launcherUseOverlayLayer": true,
   "avatarRing": "primary",
@@ -580,6 +585,10 @@
     {
       "id": "settings",
       "enabled": false
+    },
+    {
+      "id": "profiles",
+      "enabled": false
     }
   ],
   "dashCards": [
@@ -604,7 +613,7 @@
       "instanceId": "cpu-2",
       "config": {
         "layout": "tiles",
-        "style": "icon",
+        "style": "graph",
         "graphInterval": 300,
         "metrics": [
           {
@@ -628,7 +637,7 @@
       "instanceId": "memory-3",
       "config": {
         "layout": "tiles",
-        "style": "icon",
+        "style": "graph",
         "graphInterval": 300,
         "metrics": [
           {
@@ -652,7 +661,7 @@
       "instanceId": "disk-4",
       "config": {
         "layout": "tiles",
-        "style": "icon",
+        "style": "graph",
         "graphInterval": 300,
         "metrics": [
           {
@@ -665,7 +674,8 @@
             "graph": true,
             "on": true
           }
-        ]
+        ],
+        "showHeader": false
       }
     },
     {
@@ -677,7 +687,7 @@
       "instanceId": "network-5",
       "config": {
         "layout": "tiles",
-        "style": "icon",
+        "style": "graph",
         "graphInterval": 300,
         "metrics": [
           {
@@ -689,7 +699,8 @@
             "graph": true,
             "on": true
           }
-        ]
+        ],
+        "showHeader": false
       }
     },
     {
@@ -885,7 +896,8 @@
           "focusedWindowSize": 1,
           "focusedWindowShowIcon": true,
           "overflowMode": "section",
-          "focusedWindowShowAppName": false
+          "focusedWindowShowAppName": false,
+          "focusedWindowShowWindowTitle": true
         }
       ],
       "centerWidgets": [
@@ -899,7 +911,8 @@
           "overflowMode": "section",
           "mediaStyle": "controls",
           "mediaSmoothLyrics": true,
-          "mediaScrollLyrics": true
+          "mediaScrollLyrics": true,
+          "mediaAdaptiveLyricsWidth": true
         },
         {
           "id": "clock",
@@ -992,9 +1005,9 @@
       "borderColor": "primary",
       "borderOpacity": 0.85,
       "borderThickness": 1,
-      "widgetOutlineEnabled": false,
-      "widgetOutlineColor": "primary",
-      "widgetOutlineOpacity": 1,
+      "widgetOutlineEnabled": true,
+      "widgetOutlineColor": "surfaceText",
+      "widgetOutlineOpacity": 0.1,
       "widgetOutlineThickness": 1,
       "fontScale": 1,
       "autoHide": false,
@@ -1021,11 +1034,11 @@
       "hoverPopouts": false,
       "batteryColorMode": "lowcharging",
       "followInterfaceStyle": false,
-      "widgetFollowInterfaceStyle": false,
+      "widgetFollowInterfaceStyle": true,
       "attachToScreenEdge": false,
       "dot": false,
       "islandPalette": "default",
-      "widgetStyle": "segments",
+      "widgetStyle": "flat",
       "centerOverflowMode": "auto",
       "centerOverflowPosition": 2,
       "hideOnLastDisplay": false,

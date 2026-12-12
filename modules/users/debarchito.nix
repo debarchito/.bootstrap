@@ -148,11 +148,12 @@ in
               android-tools
               aseprite
               bottles
+              # bubblewrap
               calculate-hash-section
               duckdb
               ffmpeg
-              libreoffice-qt
               generate
+              libreoffice-qt
               gimp
               gnome-network-displays
               krita
@@ -331,6 +332,7 @@ in
           minecraft.enable = true;
           genshin-impact.enable = true;
           honkai-star-rail.enable = true;
+          # anime-games.enable = true;
         };
         # emulators = {
         #   wii.enable = true;

@@ -29,19 +29,13 @@
           profiles.default = {
             isDefault = true;
             search = {
-              default = "SearXNG";
+              default = "DuckDuckGo NoAI";
               engines = {
                 "DuckDuckGo NoAI" = {
                   definedAliases = [ "@dna" ];
                   icon = "https://noai.duckduckgo.com/favicon.ico";
                   updateInterval = 24 * 60 * 60 * 1000;
                   urls = [ { template = "https://noai.duckduckgo.com/?q={searchTerms}"; } ];
-                };
-                "SearXNG" = {
-                  definedAliases = [ "@sxng" ];
-                  icon = "https://searx.tiekoetter.com/static/themes/simple/img/favicon.png";
-                  updateInterval = 24 * 60 * 60 * 1000;
-                  urls = [ { template = "https://searx.tiekoetter.com/search?q={searchTerms}"; } ];
                 };
                 "Nix Search" = {
                   definedAliases = [ "@ns" ];

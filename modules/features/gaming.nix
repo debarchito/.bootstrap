@@ -96,6 +96,7 @@
               minecraft.enable = lib.mkEnableOption "enable prismlauncher for Minecraft";
               genshin-impact.enable = lib.mkEnableOption "enable an-anime-game-launcher for Genshin Impact";
               honkai-star-rail.enable = lib.mkEnableOption "enable the-honkers-railway-launcher for Honkai: Star Rail";
+              anime-games.enable = lib.mkEnableOption "enable anime-games-launcher";
             };
             emulators = {
               wii.enable = lib.mkEnableOption "enable emulator(s) for Wii";
@@ -116,7 +117,12 @@
           };
         })
 
-        (lib.mkIf (config.gaming.games.genshin-impact.enable || config.gaming.games.honkai-star-rail.enable)
+        (lib.mkIf
+          (
+            config.gaming.games.genshin-impact.enable
+            || config.gaming.games.honkai-star-rail.enable
+            || config.gaming.games.anime-games.enable
+          )
           {
             nixpkgs.overlays = [
               inputs.aagl.overlays.default
@@ -126,13 +132,25 @@
 
         (lib.mkIf config.gaming.games.genshin-impact.enable {
           home.packages = builtins.attrValues {
-            inherit (pkgs) anime-game-launcher;
+            inherit (pkgs)
+              anime-game-launcher
+              ;
           };
         })
 
         (lib.mkIf config.gaming.games.honkai-star-rail.enable {
           home.packages = builtins.attrValues {
-            inherit (pkgs) honkers-railway-launcher;
+            inherit (pkgs)
+              honkers-railway-launcher
+              ;
+          };
+        })
+
+        (lib.mkIf config.gaming.games.anime-games.enable {
+          home.packages = builtins.attrValues {
+            inherit (pkgs)
+              anime-games-launcher
+              ;
           };
         })
 
