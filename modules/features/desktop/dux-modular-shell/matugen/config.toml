@@ -43,6 +43,11 @@ colors_to_compare = [
 compare_to = "{{colors.primary.default.hex}}"
 post_hook = "niri-bibata-cursor-writer {{closest_color}} {{mode}}"
 
+[templates.dux-icons]
+input_path = "~/.config/matugen/templates/placeholder"
+output_path = "~/.cache/matugen/dux-icons"
+post_hook = "dux-icons --from-dms --shape squircle --app-style tinted --gradient --highlight --finish-strength 100 --files-style color"
+
 [templates.emacs]
 input_path = "~/.config/matugen/templates/emacs/matugen-theme.el"
 output_path = "~/.config/emacs/themes/matugen-theme.el"
@@ -70,46 +75,6 @@ output_path = "~/.config/niri/matugen/base.kdl"
 [templates.obs-studio]
 input_path = "~/.config/matugen/templates/obs-studio/matugen.obt"
 output_path = "~/.config/obs-studio/themes/matugen.obt"
-
-[templates.papirus-folders]
-input_path = "~/.config/matugen/templates/placeholder"
-output_path = "~/.cache/matugen/icon-theme"
-colors_to_compare = [
-  { name = "adwaita", color = "#93C0EA" },
-  { name = "blue", color = "#5294E2" },
-  { name = "breeze", color = "#57B8EC" },
-  { name = "darkcyan", color = "#45ABB7" },
-  { name = "green", color = "#87B158" },
-  { name = "green", color = "#b5ce9f" },
-  { name = "indigo", color = "#5C6BC0" },
-  { name = "nordic", color = "#81A1C1" },
-  { name = "nordic", color = "#0d618c" },
-  { name = "palebrown", color = "#D1BFAE" },
-  { name = "pink", color = "#F06292" },
-  { name = "pink", color = "#FFB0CB" },
-  { name = "teal", color = "#16A085" },
-  { name = "teal", color = "#006765" },
-  { name = "white", color = "#E4E4E4" },
-  { name = "yellow", color = "#F9BD30" },
-  { name = "yellow", color = "#ffe17b" },
-  { name = "black", color = "#4F4F4F" },
-  { name = "bluegrey", color = "#607D8B" },
-  { name = "brown", color = "#AE8E6C" },
-  { name = "cyan", color = "#00BCD4" },
-  { name = "cyan", color = "#89e0fe" },
-  { name = "deeporange", color = "#EB6637" },
-  { name = "grey", color = "#8E8E8E" },
-  { name = "magenta", color = "#CA71DF" },
-  { name = "orange", color = "#EE923A" },
-  { name = "paleorange", color = "#EECA8F" },
-  { name = "red", color = "#A30002" },
-  { name = "red", color = "#E25252" },
-  { name = "red", color = "#FFB4AB" },
-  { name = "violet", color = "#7E57C2" },
-  { name = "violet", color = "#CEBDFF" },
-]
-compare_to = "{{colors.primary.default.hex}}"
-post_hook = "if [ '{{mode}}' = 'dark' ]; then papirus-folders -C {{closest_color}} --theme Papirus-Dark; else papirus-folders -C {{closest_color}} --theme Papirus-Light; fi"
 
 [templates.qt5ct]
 input_path = "~/.config/matugen/pre-processed-templates/qt5ct/qt5ct.conf"

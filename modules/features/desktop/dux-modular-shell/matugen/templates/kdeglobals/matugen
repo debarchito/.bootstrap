@@ -1,9 +1,5 @@
 [Icons]
-<* if {{ is_dark_mode }} *>
-Theme=Papirus-Dark
-<* else *>
-Theme=Papirus-Light
-<* endif *>
+Theme=dux-icons
 
 [UiSettings]
 ColorScheme=DankMatugen

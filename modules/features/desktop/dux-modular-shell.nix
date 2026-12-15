@@ -68,8 +68,8 @@
           officialDMSRepository = pkgs.fetchFromGitHub {
             owner = "debarchito";
             repo = "dux-plugins";
-            rev = "f1a7714d97cca1da09d08ab488499a8d8a23794c";
-            hash = "sha256-xdrjkkaByuyUFypgMLKdKs+9y0RdzqI1JTeUnx1lqp4=";
+            rev = "d214087250e3e6fc075d416b4b2bc6a995e6ba3c";
+            hash = "sha256-KkDW6B83486kV6t5DGiumfjnAIa9M2kjvJ7AmuqLgkU=";
           };
 
           officialDMSPlugins = [

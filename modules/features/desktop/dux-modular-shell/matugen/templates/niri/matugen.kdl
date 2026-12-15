@@ -1,9 +1,5 @@
 environment {
-    <* if {{ is_dark_mode }} *>
-    QT_ICON_THEME "Papirus-Dark"
-    <* else *>
-    QT_ICON_THEME "Papirus-Light"
-    <* endif *>
+    QT_ICON_THEME "dux-icons"
 }
 window-rule {
     match is-window-cast-target=true
@@ -23,3 +19,4 @@ window-rule {
         inactive-color "{{colors.tertiary.default.hex}}"
     }
 }
+

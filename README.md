@@ -126,10 +126,6 @@ home-manager switch --flake .#<user>@<host>
 nh home switch -c <user>@<host>
 ```
 
-The
-[Papirus Icon Theme](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme.git)
-is installed during the _first_ activation; so it's fine in case it looks stuck!
-
 ## 3. Templates
 
 This repo also contains a templating engine alongside tailored development

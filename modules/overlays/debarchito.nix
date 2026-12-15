@@ -41,7 +41,6 @@
             niri-bibata-cursor-writer
             nix-output-monitor
             obs-studio
-            papirus-folders
             pinentry-dms
             prismlauncher
             prismlauncher-unwrapped

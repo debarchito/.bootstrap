@@ -144,7 +144,6 @@
               lora
               noto-fonts-cjk-sans
               noto-fonts-cjk-serif
-              papirus-folders
               poppins
               pywalfox-native
               qt6ct
@@ -156,39 +155,41 @@
             inherit (pkgs.libsForQt5) qt5ct;
           };
           activation = {
-            papirus-install =
+            dux-icons-install =
               lib.hm.dag.entryAfter [ "writeBoundary" ]
                 # bash
                 ''
-                  OUTPUT_DIR="$HOME/.local/share/icons"
-                  REPO_URL='https://github.com/PapirusDevelopmentTeam/papirus-icon-theme.git'
-                  REPO_REV='bf539287ef5dc18529424a02cccee76175920a6f'
-                  GIT='${lib.getExe pkgs.git}'
+                  PREFIX="$HOME/.local"
+                  REPO_URL='https://github.com/duxlabs-dev/dux-icons.git'
+                  REPO_REV='01de0dd6ceba8d6b5570a9dab116ec65d6f6169d'
+                  STAMP="$PREFIX/share/dux-icons/.rev"
 
-                  if [ -n "$(find "$OUTPUT_DIR" -maxdepth 1 -type d -name "Papirus-*" 2>/dev/null)" ]; then
-                    echo "[?] Papirus icon theme already exists. Skipping."
+                  export PATH='${
+                    lib.makeBinPath [
+                      pkgs.git
+                      pkgs.go
+                      pkgs.gnumake
+                    ]
+                  }':"$PATH"
+                  export GOTOOLCHAIN=local
+
+                  if [ -x "$PREFIX/bin/dux-icons" ] && [ "$(cat "$STAMP" 2>/dev/null)" = "$REPO_REV" ]; then
+                    echo "[?] dux-icons $REPO_REV already installed. Skipping."
                   else
-                    echo '[-*-] Fetching and installing Papirus icon theme...'
-
-                    mkdir -p "$OUTPUT_DIR"
+                    echo '[-*-] Building and installing dux-icons CLI...'
 
                     TMP_DIR=$(mktemp -d)
                     trap 'rm -rf "$TMP_DIR"' EXIT
 
-                    "$GIT" -c advice.detachedHead=false clone \
-                      --revision="$REPO_REV" \
-                      --depth=1 \
-                      --filter=blob:none \
-                      --sparse "$REPO_URL" "$TMP_DIR"
-                    "$GIT" -C "$TMP_DIR" sparse-checkout set Papirus Papirus-Dark Papirus-Light
+                    git -c advice.detachedHead=false clone "$REPO_URL" "$TMP_DIR"
+                    git -C "$TMP_DIR" checkout "$REPO_REV"
 
-                    cp -r "$TMP_DIR"/Papirus "$OUTPUT_DIR"/Papirus
-                    cp -r "$TMP_DIR"/Papirus-Dark "$OUTPUT_DIR"/Papirus-Dark
-                    cp -r "$TMP_DIR"/Papirus-Light "$OUTPUT_DIR"/Papirus-Light
+                    make -C "$TMP_DIR" install PREFIX="$PREFIX"
 
-                    echo "[+] Successfully installed Papirus icon theme."
-                  fi
-                '';
+                    mkdir -p "$(dirname "$STAMP")"
+                    echo "$REPO_REV" > "$STAMP"
+                    echo '[+] Successfully installed dux-icons CLI.'
+                  fi'';
             bibata-material-cursors =
               lib.hm.dag.entryAfter [ "writeBoundary" ]
                 # bash
