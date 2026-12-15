@@ -22,10 +22,6 @@ overview {
     workspace-shadow {
         off
     }
-    consolidated-carousel {
-        reveal-zoom 0.48
-        assembled-zoom 0.22
-    }
 }
 input {
     keyboard {
@@ -180,6 +176,9 @@ binds {
     Mod+Ctrl+F repeat=false hotkey-overlay-title="Toggle Window Floating" {
         toggle-window-floating
     }
+    Mod+Shift+M repeat=false hotkey-overlay-title="Toggle Floating Window Visibility" {
+        toggle-floating-windows
+    }
     Mod+Alt+F repeat=false hotkey-overlay-title="Toggle Floating and Tiling" {
         switch-focus-between-floating-and-tiling
     }
@@ -279,7 +278,6 @@ binds {
     }
     Ctrl+Print repeat=false hotkey-overlay-title="Take Screenshot" {
         screenshot
- /* A backup */
     }
     Mod+P repeat=false hotkey-overlay-title="Toggle Notepad" {
         spawn "dms" "ipc" "notepad" "toggle"
@@ -296,7 +294,7 @@ binds {
     Mod+Space repeat=false hotkey-overlay-title="Toggle Spotlight Bar Launcher" {
         spawn "dms" "ipc" "spotlight-bar" "toggle"
     }
-    Mod+Shift+M repeat=false hotkey-overlay-title="Toggle Light/Dark Theme" {
+    Mod+M repeat=false hotkey-overlay-title="Toggle Light/Dark Theme" {
         spawn "dms" "ipc" "call" "theme" "toggle"
     }
     Mod+Shift+N repeat=false hotkey-overlay-title="Toggle Night Mode" {

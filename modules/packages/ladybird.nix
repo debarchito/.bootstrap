@@ -7,15 +7,15 @@
       ...
     }:
     let
-      version = "2026.50.2";
+      version = "2026.51.1";
       sources = {
         "x86_64-linux" = {
           url = "https://download.ladybird.org/linux/${version}/ladybird-${version}-Linux-x86_64.AppImage";
-          hash = "sha256-vq7wXIv7Mxe0iRhVmPPFhPXQT0F28G40HvX80q9xNIs=";
+          hash = "sha256-1dlXb7Fva6oqn4MVnD+I51c8OTv8dG6Yd54iEPx70tc=";
         };
         "aarch64-linux" = {
           url = "https://download.ladybird.org/linux/${version}/ladybird-${version}-Linux-aarch64.AppImage";
-          hash = "sha256-szuGpVZEbYtbFJ4qnNUKTQJf3puY5vcg2I33eTR1naA=";
+          hash = "sha256-lBbqXMJAH+pwfZ1yIax/Wx2vFIWxeA1GAI1jFcHlB4g=";
         };
       };
     in
