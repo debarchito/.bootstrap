@@ -45,6 +45,7 @@
                lua-ts-mode-indent-offset
                cmake-ts-mode-indent-offset
                dockerfile-ts-mode-indent-offset
+               typst-ts-mode-indent-offset
                sh-basic-offset
                scala-indent:step
                haskell-indentation-layout-offset
@@ -83,6 +84,7 @@
                  ("\\.nix\\'"                         . nix-ts-mode)
                  ("\\.nu\\'"                          . nu-ts-mode)
                  ("\\.\\(?:scala\\|sbt\\)\\'"         . scala-ts-mode)
+                 ("\\.typ\\'"                         . typst-ts-mode)
                  ("\\.[tj]sx\\'"                      . tsx-ts-mode)
                  ("\\.ts\\'"                          . typescript-ts-mode)
                  ("\\.v\\'"                           . coq-mode)))
@@ -253,7 +255,8 @@
     (((toml-ts-mode :language-id "toml")) "taplo" "lsp" "stdio")
     (((yaml-ts-mode :language-id "yaml")) "yaml-language-server" "--stdio")
     (((cmake-ts-mode :language-id "cmake")) "cmake-language-server")
-    (((dockerfile-ts-mode :language-id "dockerfile")) "docker-langserver" "--stdio")))
+    (((dockerfile-ts-mode :language-id "dockerfile")) "docker-langserver" "--stdio")
+    (((typst-ts-mode :language-id "typst")) "tinymist")))
 
 (use-package eglot
   :hook (((prog-mode text-mode conf-mode) . eglot-ensure)
@@ -266,7 +269,7 @@
                t)
   (pcase-dolist (`(,modes . ,command) my/language-servers)
     (add-to-list 'eglot-server-programs
-                 (cons modes (apply #'my/with-codebook command)))))
+               (cons modes (apply #'my/with-codebook command)))))
 
 (setq project-vc-extra-root-markers
       '("Makefile" "CMakeLists.txt" "meson.build" "xmake.lua" "compile_commands.json" ".clangd"
@@ -301,6 +304,18 @@
 (use-package ocaml-eglot
   :hook (neocaml-base-mode . ocaml-eglot))
 
+(use-package typst-preview
+  :init
+  (setq typst-preview-autostart t
+        typst-preview-open-browser-automatically t)
+  :custom
+  (typst-preview-browser "default")
+  (typst-preview-invert-colors "auto")
+  (typst-preview-executable "tinymist")
+  (typst-preview-partial-rendering t)
+  :config
+  (define-key typst-preview-mode-map (kbd "C-c C-j") #'typst-preview-send-position))
+
 ;; Org.
 (defun my/org-mode-setup ()
   (visual-line-mode 1)
@@ -320,8 +335,38 @@
   (org-src-fontify-natively t)
   (org-src-tab-acts-natively t)
   (org-edit-src-content-indentation 0)
+  (org-image-actual-width nil)
+  (org-startup-with-inline-images t)
   :config
-  (require 'org-tempo))
+  (require 'org-tempo)
+
+  (org-babel-do-load-languages
+   'org-babel-load-languages
+   '((shell      . t)
+     (python     . t)
+     (dot        . t)))
+
+  (add-hook 'org-babel-after-execute-hook #'org-redisplay-inline-images)
+
+  ;; Typst source blocks render to an image.
+  (add-to-list 'org-src-lang-modes '("typst" . typst-ts))
+
+  (defvar org-babel-default-header-args:typst
+    '((:results . "file graphics") (:exports . "both")))
+
+  (defun org-babel-execute:typst (body params)
+    (let ((out (expand-file-name
+                (or (alist-get :file params)
+                    (user-error "typst blocks need a :file header, e.g. :file eq.png"))))
+          (in (org-babel-temp-file "typst-" ".typ")))
+      (with-temp-file in
+        (insert "#set page(width: auto, height: auto, margin: 8pt)\n"
+                (org-babel-expand-body:generic body params)))
+      (org-babel-eval
+       (format "typst compile --ppi 220 %s %s"
+               (shell-quote-argument in) (shell-quote-argument out))
+       "")
+      nil)))
 
 (use-package org-modern
   :hook ((org-mode . org-modern-mode)
@@ -345,6 +390,10 @@
 (define-key my/roam-map (kbd "c") #'org-roam-capture)
 (define-key my/roam-map (kbd "t") #'org-roam-tag-add)
 (define-key my/roam-map (kbd "a") #'org-roam-alias-add)
+
+;; Presentations.
+(use-package dslide
+  :commands (dslide-deck-start dslide-deck-stop))
 
 ;; Some useful tools.
 (use-package eat
@@ -402,6 +451,8 @@
    '("o" . org-capture)
    '("w" . my/window-map)
    '("t" . eat)
+   '("v" . typst-preview-mode)
+   '("P" . dslide-deck-start)
    '("q" . kill-current-buffer)
    '("?" . meow-cheatsheet)
    '("." . embark-act)
