@@ -287,16 +287,10 @@
         ".luarc.json" ".luarc.jsonc" "stylua.toml"
         "flake.nix" "default.nix" "shell.nix"
         "package.json" "tsconfig.json" "jsconfig.json"
+        "elm.json"
         "Dockerfile" "compose.yaml" "docker-compose.yml"))
 
-(setq flymake-inline-diagnostics 'fancy)
-
-(custom-set-faces
- '(flymake-error ((t (:height 1.0 :weight bold))))
- '(flymake-warning ((t (:height 1.0 :weight bold))))
- '(flymake-note ((t (:height 1.0 :weight bold))))
- '(flymake-error-echo ((t (:height 1.0))))
- '(flymake-warning-echo ((t (:height 1.0)))))
+(setq flymake-inline-diagnostics nil)
 
 (use-package neocaml
   :hook (neocaml-base-mode . which-function-mode)

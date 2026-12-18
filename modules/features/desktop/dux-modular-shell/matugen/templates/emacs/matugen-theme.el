@@ -264,8 +264,7 @@
 
 ;; Add org-mode hooks for hiding leading stars
 (with-eval-after-load 'org
-  (setq org-hide-leading-stars t)
-  (setq org-startup-indented t))
+  (setq org-hide-leading-stars t))
 
 ;;;###autoload
 (when load-file-name
