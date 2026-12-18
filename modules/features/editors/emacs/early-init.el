@@ -23,3 +23,4 @@
 
 ;; Stuff I don't want to categorize.
 (setq native-comp-async-report-warnings-errors 'silent)
+(setq make-backup-files nil) ; VCS exists for a good reason.

@@ -539,7 +539,7 @@
   "clockDateFormat": "ddd, MMM d",
   "browserPickerViewMode": "list",
   "sortAppsAlphabetically": true,
-  "closeNiriOverviewOnWindowFocus": false,
+  "closeOverviewOnWindowFocus": false,
   "rememberLastQuery": true,
   "launcherEnterAction": "focus",
   "spotlightSectionViewModes": {
@@ -605,105 +605,6 @@
       "row": 0
     },
     {
-      "id": "sysmon",
-      "w": 2,
-      "h": 2,
-      "col": 2,
-      "row": 1,
-      "instanceId": "cpu-2",
-      "config": {
-        "layout": "tiles",
-        "style": "graph",
-        "graphInterval": 300,
-        "metrics": [
-          {
-            "device": "cpu",
-            "vals": [
-              "usage",
-              "temp"
-            ],
-            "graph": true,
-            "on": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sysmon",
-      "w": 2,
-      "h": 2,
-      "col": 4,
-      "row": 0,
-      "instanceId": "memory-3",
-      "config": {
-        "layout": "tiles",
-        "style": "graph",
-        "graphInterval": 300,
-        "metrics": [
-          {
-            "device": "memory",
-            "vals": [
-              "used",
-              "swap"
-            ],
-            "graph": true,
-            "on": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "sysmon",
-      "w": 2,
-      "h": 1,
-      "col": 4,
-      "row": 2,
-      "instanceId": "disk-4",
-      "config": {
-        "layout": "tiles",
-        "style": "graph",
-        "graphInterval": 300,
-        "metrics": [
-          {
-            "device": "disk",
-            "vals": [
-              "space",
-              "read"
-            ],
-            "mount": "/",
-            "graph": true,
-            "on": true
-          }
-        ],
-        "showHeader": false
-      }
-    },
-    {
-      "id": "sysmon",
-      "w": 2,
-      "h": 1,
-      "col": 2,
-      "row": 0,
-      "instanceId": "network-5",
-      "config": {
-        "layout": "tiles",
-        "style": "graph",
-        "graphInterval": 300,
-        "metrics": [
-          {
-            "device": "net",
-            "vals": [
-              "down",
-              "up"
-            ],
-            "graph": true,
-            "on": true
-          }
-        ],
-        "showHeader": false
-      }
-    },
-    {
       "id": "calendar",
       "w": 4,
       "h": 3,
@@ -723,6 +624,71 @@
       "h": 2,
       "col": 4,
       "row": 3
+    },
+    {
+      "id": "sysmon",
+      "w": 4,
+      "h": 3,
+      "instanceId": "mxt3iqdhx36biw6c20l3v1oqyec23",
+      "col": 2,
+      "row": 0,
+      "config": {
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp",
+              "clock"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used",
+              "swap"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "disk",
+            "vals": [
+              "space",
+              "read",
+              "write"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "net",
+            "vals": [
+              "down",
+              "up"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "gpu:0000:01:00.0",
+            "vals": [
+              "usage",
+              "temp",
+              "vram",
+              "power"
+            ],
+            "graph": false,
+            "on": true
+          }
+        ],
+        "layout": "tiles",
+        "style": "graph",
+        "showHeader": false,
+        "title": ""
+      }
     }
   ],
   "dashOptions": {
@@ -737,9 +703,6 @@
       "numbers": true,
       "style": "analog"
     },
-    "calendar": {
-      "weekends": true
-    },
     "weather": {
       "city": true
     },
@@ -748,6 +711,9 @@
     },
     "wallpaper": {
       "layout": "paged"
+    },
+    "calendar": {
+      "weekends": true
     }
   },
   "wellbeingBreaksEnabled": true,
@@ -1297,5 +1263,5 @@
   "frameLauncherEmergeSide": "top",
   "frameLauncherArcExtender": true,
   "frameLauncherEdgeHover": false,
-  "configVersion": 51
+  "configVersion": 52
 }
