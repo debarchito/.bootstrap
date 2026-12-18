@@ -87,7 +87,8 @@
                  ("\\.typ\\'"                         . typst-ts-mode)
                  ("\\.[tj]sx\\'"                      . tsx-ts-mode)
                  ("\\.ts\\'"                          . typescript-ts-mode)
-                 ("\\.v\\'"                           . coq-mode)))
+                 ("\\.v\\'"                           . coq-mode)
+                 ("\\.elm\\'"                         . elm-mode)))
   (add-to-list 'auto-mode-alist entry))
 
 ;; Completion and navigation.
@@ -256,7 +257,8 @@
     (((yaml-ts-mode :language-id "yaml")) "yaml-language-server" "--stdio")
     (((cmake-ts-mode :language-id "cmake")) "cmake-language-server")
     (((dockerfile-ts-mode :language-id "dockerfile")) "docker-langserver" "--stdio")
-    (((typst-ts-mode :language-id "typst")) "tinymist")))
+    (((typst-ts-mode :language-id "typst")) "tinymist")
+    (((elm-mode :language-id "elm")) "elm-language-server")))
 
 (use-package eglot
   :hook (((prog-mode text-mode conf-mode) . eglot-ensure)

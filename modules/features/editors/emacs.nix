@@ -37,6 +37,7 @@
                 diff-hl
                 dslide
                 eat
+                elm-mode
                 embark
                 embark-consult
                 envrc
