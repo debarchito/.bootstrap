@@ -8,15 +8,15 @@
       ...
     }:
     let
-      version = "0.23.3.1";
+      version = "0.23.4.1";
       sources = {
         "x86_64-linux" = {
           url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-x86_64.AppImage";
-          hash = "sha256-2Xxfcx017x7F1S7w1cErx8FFkMgvWcKZdZG8EKZOt7Q=";
+          hash = "sha256-6ZR36v3U5pecXNxpZRzKapBGi9h7g8PgeKO6KVoDaZs=";
         };
         "aarch64-linux" = {
           url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-arm64.AppImage";
-          hash = "sha256-nm/ivGvYRNReI/hVNBMsz+phUNZOkqk5+mzaW+BPJqM=";
+          hash = "sha256-IO5+V09eT4ykdfItMvtc75wxNsUTK6NvCVQ8AEFW2bQ=";
         };
       };
     in

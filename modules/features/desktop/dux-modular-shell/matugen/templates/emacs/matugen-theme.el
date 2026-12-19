@@ -203,7 +203,7 @@
    `(eglot-highlight-symbol-face ((t (:background ,surface-container-highest :weight bold))))
    `(eglot-mode-line ((t (:foreground ,primary :weight bold))))
    `(eldoc-highlight-function-argument ((t (:foreground ,primary :weight bold))))
-   `(which-function ((t (:foreground ,primary))))
+   `(which-func ((t (:foreground ,primary))))
 
    ;; Meow
    `(meow-normal-indicator ((t (:background ,primary :foreground ,bg :weight bold :inverse-video nil))))

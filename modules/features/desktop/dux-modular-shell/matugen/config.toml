@@ -19,6 +19,7 @@ colors_to_compare = [
   { name = "Teal", color = "#008080" },
   { name = "Peach", color = "#ffb59a" },
   { name = "Apricot", color = "#ffc9a8" },
+  { name = "Apricot", color = "#ffbb00" },
   { name = "Sunset", color = "#ffb785" },
   { name = "Blush", color = "#ffb4a8" },
   { name = "Salmon", color = "#fa8072" },
