@@ -8,6 +8,7 @@
 (column-number-mode 1)
 (tab-bar-mode 1)
 (which-key-mode 1)
+(which-function-mode 1)
 
 (dolist (hook '(prog-mode-hook text-mode-hook conf-mode-hook))
   (add-hook hook #'display-line-numbers-mode)
@@ -293,7 +294,6 @@
 (setq flymake-inline-diagnostics nil)
 
 (use-package neocaml
-  :hook (neocaml-base-mode . which-function-mode)
   :custom
   (neocaml-indent-offset 2))
 
@@ -366,7 +366,8 @@
 
 (use-package org-modern
   :hook ((org-mode . org-modern-mode)
-         (org-agenda-finalize . org-modern-agenda)))
+         (org-agenda-finalize . org-modern-agenda))
+  :custom (org-modern-block-fringe nil))
 
 (use-package olivetti
   :hook (org-mode . olivetti-mode)
