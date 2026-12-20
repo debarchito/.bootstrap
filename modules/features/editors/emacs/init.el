@@ -9,6 +9,7 @@
 (tab-bar-mode 1)
 (which-key-mode 1)
 (which-function-mode 1)
+(electric-pair-mode 1)
 
 (dolist (hook '(prog-mode-hook text-mode-hook conf-mode-hook))
   (add-hook hook #'display-line-numbers-mode)
@@ -436,6 +437,7 @@
    '("d" . xref-find-definitions)
    '("R" . xref-find-references)
    '("B" . xref-go-back)
+   (cons "S" surround-keymap)
    '("a" . eglot-code-actions)
    '("e" . eglot-rename)
    '("k" . eldoc-doc-buffer)
@@ -505,9 +507,7 @@
    '("Y" . meow-sync-grab)
    '("z" . meow-pop-selection)
    '("'" . repeat)
-   '("<escape>" . ignore))
-
-  (meow-normal-define-key (cons "S" surround-keymap)))
+   '("<escape>" . ignore)))
 
 (use-package meow
   :custom
@@ -521,3 +521,18 @@
   (add-to-list 'meow-mode-state-list '(occur-edit-mode . normal))
   (add-to-list 'meow-mode-state-list '(consult-jj-diff-mode . motion))
   (meow-global-mode 1))
+
+;; Clean up the mode-line.
+(setq-default
+ mode-line-format
+ '("%e" mode-line-front-space
+   mode-line-mule-info mode-line-client mode-line-modified mode-line-remote
+   mode-line-frame-identification
+   (:eval (when (fboundp 'meow-indicator) (meow-indicator)))
+   " " mode-line-buffer-identification
+   " " mode-line-position
+   (vc-mode vc-mode)
+   " (" mode-name mode-line-process
+   (flymake-mode (" " flymake-mode-line-counters))
+   ") " mode-line-misc-info
+   mode-line-end-spaces))
