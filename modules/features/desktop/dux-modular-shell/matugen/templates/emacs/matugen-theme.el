@@ -262,14 +262,5 @@
    `(fixed-pitch-serif ((t (:family "monospace serif"))))
    `(variable-pitch ((t (:family "sans serif"))))))
 
-;; Add org-mode hooks for hiding leading stars
-(with-eval-after-load 'org
-  (setq org-hide-leading-stars t))
-
-;;;###autoload
-(when load-file-name
-  (add-to-list 'custom-theme-load-path
-               (file-name-as-directory (file-name-directory load-file-name))))
-
 (provide-theme 'matugen)
 ;;; matugen-theme.el ends here

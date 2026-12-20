@@ -9,11 +9,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796565028,
-        "narHash": "sha256-JcQeHIvhEH26yc104/UmbboqOm4TZNsNpwoYXNw+egg=",
+        "lastModified": 1797798773,
+        "narHash": "sha256-yllXrwH8BOlVQxUt1PUXD0nKtuc3taTU8+OtQaATovg=",
         "owner": "ezKEa",
         "repo": "aagl-gtk-on-nix",
-        "rev": "cafa641552c369d14788cc95f6673cbdd0a3fbe6",
+        "rev": "51971b0c2f081f6a9c172ce5fc343ecc430ea370",
         "type": "github"
       },
       "original": {
@@ -370,11 +370,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1797740316,
-        "narHash": "sha256-hjZNX1FtR5ah6rW10bhJmfTUlyy+K9FkFjhmMoJHYqA=",
+        "lastModified": 1797799368,
+        "narHash": "sha256-JXoVq2euLtDdSUn5/Hm2qlHiGhCF8SzXzX0+eWceIvk=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "59dfff073bed11c5dad3a9720cef71f4a99825ca",
+        "rev": "2c1d5ffa72ea63790132fd22731aa3a586d0e814",
         "type": "github"
       },
       "original": {
@@ -644,11 +644,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797701612,
-        "narHash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U=",
+        "lastModified": 1797815796,
+        "narHash": "sha256-DVhh6FBWhNCP/NzgtHKktI8FXm163JDjpX1DCwShFcg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "3c830b3ed879d0919da958ec9f3e30ab54e736bc",
+        "rev": "1292bd7ad19090ec8257dbbc5ad5eda19e065f0a",
         "type": "github"
       },
       "original": {
@@ -743,11 +743,11 @@
         "xwayland-satellite-unstable": "xwayland-satellite-unstable"
       },
       "locked": {
-        "lastModified": 1797746603,
-        "narHash": "sha256-QulReL3BQEgTfSKYR9CLW8i2gkBMdJpKpR+z4DjfNOI=",
+        "lastModified": 1797816119,
+        "narHash": "sha256-42mI13tXD2lTI8mE0OktczjLhYQ5igSlEi6zh5VkeoE=",
         "owner": "epireyn",
         "repo": "niri-flake",
-        "rev": "6160aa5ac9dfeae20e450e781090e8e62864530f",
+        "rev": "a9f81f11df9705b043632217b1731cb5e9049c3a",
         "type": "github"
       },
       "original": {
@@ -759,11 +759,11 @@
     "niri-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1797369319,
-        "narHash": "sha256-vpldRD5d99iwrsySfDMwe4BpG3n2D/QPZn1JZcjVNLM=",
+        "lastModified": 1797800495,
+        "narHash": "sha256-IgUB6a1Fi1hBTe/NaajbbT6bBF+iuwDyBTso6GpXZqs=",
         "owner": "barrulus",
         "repo": "biri",
-        "rev": "837fc2914314b7c7a243615ea5b5d22e44e4f20e",
+        "rev": "c7084c335440c861014e7803741e38cf8e0698a1",
         "type": "github"
       },
       "original": {
@@ -983,11 +983,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1797630458,
-        "narHash": "sha256-YUuczPj9zHlTbte2pekR56cN5hZ5B9ykGG3jCao9bEo=",
+        "lastModified": 1797719385,
+        "narHash": "sha256-UgwRsfGoNoMjKFOyAY/xWPsF2XcxUUAt54h///W4ceU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "458eea23fac6699754aa45b16e705cbb3ce75ef3",
+        "rev": "278fc0985ac9e8660f513971a9192699f0b63dd1",
         "type": "github"
       },
       "original": {
@@ -1078,11 +1078,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797748981,
-        "narHash": "sha256-vhUJ+AInmaHDTj+vhsBr9vXRT2oaI3iZP2+pnv5AHwQ=",
+        "lastModified": 1797820896,
+        "narHash": "sha256-dz8FqwRGsEQAxzdmh/VNsL0EO6RLfuqK5tdbNeMG5bg=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "b6fee3ddec508bd7dfe352c001b4059ad97714ab",
+        "rev": "be838b451a37552c880b5c296937ba01eb6ca5d0",
         "type": "github"
       },
       "original": {
@@ -1282,11 +1282,11 @@
     "wiiudownloader": {
       "flake": false,
       "locked": {
-        "lastModified": 1796557286,
-        "narHash": "sha256-zqRnPq+oE+dxko/LHzy226nuSUZrqkc9RPkDp97tqRU=",
+        "lastModified": 1797786457,
+        "narHash": "sha256-7Fa65cOBK229HNkZHkILzLv+2ceF2Y4HUeqTBUMw2r0=",
         "owner": "Xpl0itU",
         "repo": "WiiUDownloader",
-        "rev": "89f7494d4a925a1f06941f1fefdc93f1265411de",
+        "rev": "d206a981f7a923c4659b24bc40966bf5fa9b8f21",
         "type": "github"
       },
       "original": {

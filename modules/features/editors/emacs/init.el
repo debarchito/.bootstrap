@@ -3,7 +3,8 @@
 ;; UI and UI-adjacent.
 (setq use-short-answers t
       tab-bar-show 1
-      display-line-numbers-type 'relative)
+      display-line-numbers-type 'relative
+      whitespace-style '(face tabs tab-mark))
 
 (column-number-mode 1)
 (tab-bar-mode 1)
@@ -18,10 +19,6 @@
 (add-to-list 'custom-theme-load-path "~/.config/emacs/themes/")
 (load-theme 'matugen t)
 
-(setq whitespace-style '(face tabs tab-mark))
-(setq org-hide-emphasis-markers t)
-(setq-default fill-column 80)
-
 (use-package indent-bars
   :hook ((prog-mode text-mode conf-mode) . indent-bars-mode)
   :custom
@@ -34,7 +31,8 @@
 
 (setq-default indent-tabs-mode nil
               tab-width 2
-              standard-indent 2)
+              standard-indent 2
+              fill-column 80)
 
 (dolist (var '(c-basic-offset
                c-ts-mode-indent-offset
@@ -275,7 +273,7 @@
                t)
   (pcase-dolist (`(,modes . ,command) my/language-servers)
     (add-to-list 'eglot-server-programs
-               (cons modes (apply #'my/with-codebook command)))))
+                 (cons modes (apply #'my/with-codebook command)))))
 
 (setq project-vc-extra-root-markers
       '("Makefile" "CMakeLists.txt" "meson.build" "xmake.lua" "compile_commands.json" ".clangd"
@@ -328,6 +326,8 @@
   (org-default-notes-file (expand-file-name "inbox.org" org-directory))
   (org-agenda-files (list org-directory))
   (org-pretty-entities t)
+  (org-hide-emphasis-markers t)
+  (org-hide-leading-stars t)
   (org-ellipsis " ▾")
   (org-return-follows-link t)
   (org-log-done 'time)
@@ -341,9 +341,9 @@
 
   (org-babel-do-load-languages
    'org-babel-load-languages
-   '((shell      . t)
-     (python     . t)
-     (dot        . t)))
+   '((shell  . t)
+     (python . t)
+     (dot    . t)))
 
   (add-hook 'org-babel-after-execute-hook #'org-redisplay-inline-images)
 
@@ -408,15 +408,15 @@
 
 ;; Meow :3
 (define-prefix-command 'my/window-map)
-  (define-key my/window-map (kbd "v") #'split-window-right)
-  (define-key my/window-map (kbd "s") #'split-window-below)
-  (define-key my/window-map (kbd "d") #'delete-window)
-  (define-key my/window-map (kbd "o") #'delete-other-windows)
-  (define-key my/window-map (kbd "w") #'other-window)
-  (define-key my/window-map (kbd "t") #'tab-new)
-  (define-key my/window-map (kbd "n") #'tab-next)
-  (define-key my/window-map (kbd "p") #'tab-previous)
-  (define-key my/window-map (kbd "q") #'tab-close)
+(define-key my/window-map (kbd "v") #'split-window-right)
+(define-key my/window-map (kbd "s") #'split-window-below)
+(define-key my/window-map (kbd "d") #'delete-window)
+(define-key my/window-map (kbd "o") #'delete-other-windows)
+(define-key my/window-map (kbd "w") #'other-window)
+(define-key my/window-map (kbd "t") #'tab-new)
+(define-key my/window-map (kbd "n") #'tab-next)
+(define-key my/window-map (kbd "p") #'tab-previous)
+(define-key my/window-map (kbd "q") #'tab-close)
 
 (defun meow-setup ()
   (setq meow-cheatsheet-layout meow-cheatsheet-layout-qwerty)
@@ -527,17 +527,50 @@
   (add-to-list 'meow-mode-state-list '(consult-jj-diff-mode . motion))
   (meow-global-mode 1))
 
+(defun my/meow-beacon-faces (&rest _)
+  (set-face-attribute 'meow-beacon-fake-selection nil
+                      :background (face-attribute 'region :background nil t)
+                      :foreground (face-attribute 'default :foreground nil t))
+  (set-face-attribute 'meow-beacon-fake-cursor nil
+                      :background (face-attribute 'cursor :background nil t)
+                      :foreground (face-attribute 'default :background nil t)))
+
+(add-hook 'enable-theme-functions #'my/meow-beacon-faces)
+(add-hook 'server-after-make-frame-hook #'my/meow-beacon-faces)
+(my/meow-beacon-faces)
+
 ;; Clean up the mode-line.
-(setq-default
- mode-line-format
- '("%e" mode-line-front-space
-   mode-line-mule-info mode-line-client mode-line-modified mode-line-remote
-   mode-line-frame-identification
-   (:eval (when (fboundp 'meow-indicator) (meow-indicator)))
-   " " mode-line-buffer-identification
-   " " mode-line-position
-   (vc-mode vc-mode)
-   "(" mode-name mode-line-process
-   (flymake-mode (" " flymake-mode-line-counters))
-   ") " mode-line-misc-info
-   mode-line-end-spaces))
+(defun my/ml (construct)
+  (string-trim (format-mode-line construct)))
+
+(defun my/ml-flags ()
+  (let* ((cs (or buffer-file-coding-system 'undecided))
+         (mnemonic (if (eq (coding-system-base cs) 'undecided)
+                       ?U
+                     (or (coding-system-get cs :mnemonic) ?-)))
+         (eol (coding-system-eol-type cs)))
+    (concat (string mnemonic)
+            (cond ((eq eol 1) eol-mnemonic-dos)
+                  ((eq eol 2) eol-mnemonic-mac)
+                  (t eol-mnemonic-unix))
+            (if (frame-parameter nil 'client) "@" "-")
+            (cond (buffer-read-only "%")
+                  ((buffer-modified-p) "**")
+                  (t "--"))
+            (if (file-remote-p default-directory) "@" "-"))))
+
+(defun my/mode-line ()
+  (let ((segs (list (my/ml-flags)
+                    (and (fboundp 'meow-indicator) (meow-indicator))
+                    (my/ml 'mode-line-buffer-identification)
+                    (my/ml 'mode-line-position)
+                    (my/ml 'vc-mode)
+                    (my/ml '("(" mode-name mode-line-process
+                             (flymake-mode (" " flymake-mode-line-counters))
+                             ")"))
+                    (my/ml 'mode-line-misc-info))))
+    (string-replace
+     "%" "%%"
+     (concat "  " (string-join (delete "" (delq nil segs)) "  ")))))
+
+(setq-default mode-line-format '((:eval (my/mode-line))))
