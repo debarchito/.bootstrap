@@ -54,6 +54,7 @@
                 ocaml-eglot
                 olivetti
                 orderless
+                org-appear
                 org-modern
                 org-roam
                 proof-general

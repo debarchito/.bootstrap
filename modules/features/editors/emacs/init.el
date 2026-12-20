@@ -19,6 +19,8 @@
 (load-theme 'matugen t)
 
 (setq whitespace-style '(face tabs tab-mark))
+(setq org-hide-emphasis-markers t)
+(setq-default fill-column 80)
 
 (use-package indent-bars
   :hook ((prog-mode text-mode conf-mode) . indent-bars-mode)
@@ -370,9 +372,12 @@
          (org-agenda-finalize . org-modern-agenda))
   :custom (org-modern-block-fringe nil))
 
+(use-package org-appear
+  :hook (org-mode . org-appear-mode))
+
 (use-package olivetti
   :hook (org-mode . olivetti-mode)
-  :custom (olivetti-body-width 80))
+  :custom (olivetti-body-width 85))
 
 (use-package org-roam
   :custom
@@ -532,7 +537,7 @@
    " " mode-line-buffer-identification
    " " mode-line-position
    (vc-mode vc-mode)
-   " (" mode-name mode-line-process
+   "(" mode-name mode-line-process
    (flymake-mode (" " flymake-mode-line-counters))
    ") " mode-line-misc-info
    mode-line-end-spaces))
