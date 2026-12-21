@@ -400,8 +400,12 @@
 
 ;; Some useful tools.
 (use-package eat
-  :init (setq eat-shell (or (executable-find "fish") "/usr/bin/env fish"))
-  :custom (eat-kill-buffer-on-exit t))
+  :init
+  (let ((fish (or (executable-find "fish") "/usr/bin/env fish")))
+    (setq eat-shell fish
+          explicit-shell-file-name fish))
+  :custom
+  (eat-kill-buffer-on-exit t))
 
 (use-package envrc
   :hook (after-init . envrc-global-mode))
@@ -525,6 +529,22 @@
   (add-to-list 'meow-mode-state-list '(grep-edit-mode . normal))
   (add-to-list 'meow-mode-state-list '(occur-edit-mode . normal))
   (add-to-list 'meow-mode-state-list '(consult-jj-diff-mode . motion))
+  (add-to-list 'meow-mode-state-list '(eat-mode . insert))
+  (add-hook 'eat-mode-hook
+            (lambda ()
+              (add-hook 'meow-insert-enter-hook
+                        (lambda () (ignore-errors (eat-semi-char-mode)))
+                        nil t)
+              (add-hook 'meow-insert-exit-hook
+                        (lambda () (ignore-errors (eat-emacs-mode)))
+                        nil t)))
+  (defun my/meow-escape ()
+    (interactive)
+    (if (derived-mode-p 'eat-mode)
+        (eat-self-input 1 ?\e)
+      (meow-insert-exit)))
+  (define-key meow-insert-state-keymap (kbd "<escape>") #'my/meow-escape)
+  (define-key meow-insert-state-keymap (kbd "C-<escape>") #'meow-insert-exit)
   (meow-global-mode 1))
 
 (defun my/meow-beacon-faces (&rest _)

@@ -41,7 +41,7 @@
         }:
         {
           haskellProjects.default = {
-            basePackages = pkgs.haskell.packages.ghc910;
+            basePackages = pkgs.haskell.packages.ghc914;
 
             autoWire = [
               "packages"

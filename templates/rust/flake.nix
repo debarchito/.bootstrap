@@ -43,9 +43,9 @@
       ];
 
       perSystem =
-        { system, ... }:
+        { system, pkgs, ... }:
         let
-          pkgs = import nixpkgs {
+          _module.args.pkgs = import nixpkgs {
             inherit system;
             overlays = [
               (import rust-overlay)
