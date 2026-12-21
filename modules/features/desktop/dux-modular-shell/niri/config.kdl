@@ -262,7 +262,7 @@ binds {
         move-column-to-workspace 9
     }
     Mod+T repeat=false hotkey-overlay-title="Open Terminal" {
-        spawn "kitty"
+        spawn "emacsclient" "-c" "-e" "(ghostel '(4))"
     }
     Mod+B repeat=false hotkey-overlay-title="Open Browser" {
         spawn "wlr-which-key" "--initial-keys" "b"

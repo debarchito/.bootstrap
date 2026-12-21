@@ -399,13 +399,42 @@
   :commands (dslide-deck-start dslide-deck-stop))
 
 ;; Some useful tools.
-(use-package eat
+(use-package ghostel
   :init
-  (let ((fish (or (executable-find "fish") "/usr/bin/env fish")))
-    (setq eat-shell fish
-          explicit-shell-file-name fish))
-  :custom
-  (eat-kill-buffer-on-exit t))
+  (setq explicit-shell-file-name (or (executable-find "fish") "fish")))
+
+(use-package ghostel-eshell
+  :hook (eshell-load . ghostel-eshell-visual-command-mode))
+
+(use-package ghostel-compile
+  :demand t
+  :config (ghostel-compile-global-mode 1))
+
+(use-package ghostel-shell-command
+  :demand t
+  :config (ghostel-shell-command-global-mode 1))
+
+(use-package ghostel-comint
+  :demand t
+  :config (ghostel-comint-global-mode 1))
+
+(with-eval-after-load 'project
+  (require 'ghostel-project)
+  (define-key project-prefix-map "m" #'ghostel-project)
+  (add-to-list 'project-switch-commands '(ghostel-project "Ghostel") t)
+  (add-to-list 'project-kill-buffer-conditions '(derived-mode . ghostel-mode)))
+
+(use-package meow-ghostel
+  :after (ghostel meow)
+  :custom (meow-ghostel-escape 'terminal)
+  :hook (ghostel-mode . meow-ghostel-mode))
+
+(use-package consult-ghostel
+  :after (ghostel consult)
+  :config (consult-ghostel-mode 1))
+
+(add-hook 'ghostel-mode-hook
+          (lambda () (setq left-margin-width 1)))
 
 (use-package envrc
   :hook (after-init . envrc-global-mode))
@@ -458,7 +487,8 @@
    '("j" . my/jj-map)
    '("o" . org-capture)
    '("w" . my/window-map)
-   '("t" . eat)
+   '("t" . ghostel)
+   '("T" . consult-ghostel)
    '("v" . typst-preview-mode)
    '("P" . dslide-deck-start)
    '("q" . kill-current-buffer)
@@ -529,22 +559,10 @@
   (add-to-list 'meow-mode-state-list '(grep-edit-mode . normal))
   (add-to-list 'meow-mode-state-list '(occur-edit-mode . normal))
   (add-to-list 'meow-mode-state-list '(consult-jj-diff-mode . motion))
-  (add-to-list 'meow-mode-state-list '(eat-mode . insert))
-  (add-hook 'eat-mode-hook
-            (lambda ()
-              (add-hook 'meow-insert-enter-hook
-                        (lambda () (ignore-errors (eat-semi-char-mode)))
-                        nil t)
-              (add-hook 'meow-insert-exit-hook
-                        (lambda () (ignore-errors (eat-emacs-mode)))
-                        nil t)))
-  (defun my/meow-escape ()
+  (defun my/meow-normal ()
     (interactive)
-    (if (derived-mode-p 'eat-mode)
-        (eat-self-input 1 ?\e)
-      (meow-insert-exit)))
-  (define-key meow-insert-state-keymap (kbd "<escape>") #'my/meow-escape)
-  (define-key meow-insert-state-keymap (kbd "C-<escape>") #'meow-insert-exit)
+    (meow-insert-exit))
+  (define-key meow-insert-state-keymap (kbd "C-<escape>") #'my/meow-normal)
   (meow-global-mode 1))
 
 (defun my/meow-beacon-faces (&rest _)

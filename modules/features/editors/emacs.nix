@@ -33,16 +33,17 @@
                 cape
                 clojure-ts-mode
                 consult
+                consult-ghostel
                 corfu
                 diff-hl
                 dslide
-                eat
                 elm-mode
                 embark
                 embark-consult
                 envrc
                 fish-mode
                 flash
+                ghostel
                 haskell-mode
                 indent-bars
                 kdl-mode
@@ -95,6 +96,22 @@
                   repo = "typst-ts-mode";
                   rev = "5fc2e73e0391903272509452d5c12e3104face99";
                   hash = "sha256-hRx2gs5DZtqnLrmIC/sJPzG2sc/TJvXQWbOBzYs7GUg=";
+                };
+              })
+              (epkgs.melpaBuild {
+                pname = "meow-ghostel";
+                version = "0.1.0";
+                src = pkgs.fetchFromGitHub {
+                  owner = "dakra";
+                  repo = "meow-ghostel";
+                  rev = "4112e6839c0044b2cfedbc81e1ca1693c4c4f255";
+                  hash = "sha256-0jR8ZNvWRhafjrLrNllDuQ2scANHaiVmNVxiQ3BrzsU=";
+                };
+                packageRequires = builtins.attrValues {
+                  inherit (epkgs)
+                    ghostel
+                    meow
+                    ;
                 };
               })
             ];
