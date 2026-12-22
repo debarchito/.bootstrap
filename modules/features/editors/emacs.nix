@@ -48,6 +48,7 @@
                 indent-bars
                 kdl-mode
                 marginalia
+                markdown-ts-appear
                 meow
                 neocaml
                 nix-ts-mode

@@ -213,6 +213,33 @@
 (define-key my/jj-map (kbd "v") #'diff-hl-show-hunk)
 (define-key my/jj-map (kbd "x") #'diff-hl-revert-hunk)
 
+;; Markdown stuff.
+(defun my/markdown-setup ()
+  (indent-bars-mode -1)
+  (display-line-numbers-mode -1)
+  (if (derived-mode-p 'markdown-ts-view-mode)
+      (whitespace-mode -1)
+    (visual-line-mode 1)
+    (olivetti-mode 1)
+    (markdown-ts-appear-mode 1))
+  (dolist (face '(markdown-ts-in-code-block
+                  markdown-ts-code-block
+                  markdown-ts-code-block-markup-hidden))
+    (face-remap-set-base face :extend nil)))
+
+(use-package markdown-ts-mode
+  :demand t
+  :mode "\\.\\(?:md\\|markdown\\)\\'"
+  :hook (markdown-ts-mode . my/markdown-setup)
+  :custom
+  (markdown-ts-hide-markup t))
+
+(use-package markdown-ts-appear
+  :commands markdown-ts-appear-mode
+  :custom
+  (markdown-ts-appear-heading-bullets '("▼" "▽" "▿" "▾"))
+  (markdown-ts-appear-code-fence-style 'raw))
+
 ;; Eglot and LSP.
 (defun my/eglot-format-buffer-on-save ()
   (with-timeout (1.5 nil)
@@ -267,6 +294,8 @@
          (eglot-managed-mode . my/eglot-setup-managed-hooks))
   :custom
   (eglot-sync-connect nil)
+  (eglot-ignored-server-capabilities '(:inlayHintProvider))
+  (eglot-documentation-renderer 'markdown-ts-view-mode)
   :config
   (add-to-list 'eglot-server-programs
                (cons '(prog-mode text-mode conf-mode) (my/with-codebook))
@@ -503,6 +532,8 @@
    '("." . meow-bounds-of-thing)
    '("[" . meow-beginning-of-thing)
    '("]" . meow-end-of-thing)
+   '("{" . previous-buffer)
+   '("}" . next-buffer)
    '("a" . meow-append)
    '("A" . meow-open-below)
    '("b" . meow-back-word)

@@ -70,7 +70,7 @@ run0 nix --extra-experimental-features 'nix-command flakes' \
 Clone this repository to `~/.bootstrap`. This is the assumption throughout the
 steps.
 
-```
+```fish
 git clone https://git.sr.ht/~debarchito/.bootstrap ~/.bootstrap
 # or
 git clone git@git.sr.ht:~debarchito/.bootstrap ~/.bootstrap
