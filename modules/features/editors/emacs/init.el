@@ -518,6 +518,7 @@
    '("w" . my/window-map)
    '("t" . ghostel)
    '("T" . consult-ghostel)
+   '("H" . consult-ghostel-history)
    '("v" . typst-preview-mode)
    '("P" . dslide-deck-start)
    '("q" . kill-current-buffer)

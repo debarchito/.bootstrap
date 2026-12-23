@@ -213,6 +213,7 @@
       "spacing": 5,
       "itemSpacing": 5,
       "margin": 4,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 0.85,
       "followInterfaceStyle": false,
@@ -765,6 +766,8 @@
   "batteryNotifyChargeLimit": true,
   "batteryCriticalThreshold": 20,
   "batteryLowThreshold": 40,
+  "batteryPopoutStyle": "line",
+  "batteryPopoutPowerStyle": "circle",
   "batteryNotifyLow": true,
   "batteryChargeLimitNotificationType": 1,
   "batteryLowNotificationType": 1,
@@ -785,7 +788,7 @@
   "matugenTemplateFoot": false,
   "matugenTemplateAlacritty": false,
   "matugenTemplateWezterm": false,
-  "matugenTemplateVscode": false,
+  "matugenTemplateVscode": true,
   "matugenTemplateEmacs": false,
   "matugenTemplateZed": false,
   "notificationOverlayEnabled": true,
@@ -934,7 +937,7 @@
               ]
             }
           ],
-          "separator": "gap",
+          "separator": "line",
           "style": "graph",
           "overflowMode": "section",
           "label": "none",
@@ -962,7 +965,8 @@
           "id": "battery",
           "enabled": true,
           "batteryStyle": "solid",
-          "batteryDirection": "horizontal"
+          "batteryDirection": "horizontal",
+          "batterySeparator": "gap"
         }
       ],
       "spacing": 0,
@@ -1263,5 +1267,5 @@
   "frameLauncherEmergeSide": "top",
   "frameLauncherArcExtender": true,
   "frameLauncherEdgeHover": false,
-  "configVersion": 52
+  "configVersion": 54
 }

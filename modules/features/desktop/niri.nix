@@ -1,4 +1,20 @@
 { inputs, lib, ... }:
+let
+  niri-unstable-override = (
+    final: prev: {
+      niri-unstable = prev.niri-unstable.overrideAttrs (old: {
+        cargoDeps = prev.rustPlatform.fetchCargoVendor {
+          inherit (old)
+            pname
+            version
+            src
+            ;
+          hash = "sha256-Aq3Q96cqmJN1Ep/Eno9JydcSwOi6eXJRP21xZ19Qf4I=";
+        };
+      });
+    }
+  );
+in
 {
   flake-file.inputs = {
     niri-source = {
@@ -22,6 +38,7 @@
       config = lib.mkIf config.desktop.niri.enable {
         nixpkgs.overlays = [
           inputs.niri.overlays.niri
+          niri-unstable-override
         ];
 
         programs = {
@@ -65,6 +82,7 @@
       config = lib.mkIf config.desktop.niri.enable {
         nixpkgs.overlays = [
           inputs.niri.overlays.niri
+          niri-unstable-override
         ];
 
         programs.niri = {

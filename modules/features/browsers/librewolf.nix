@@ -251,11 +251,18 @@
         };
 
         home = {
-          file.".librewolf/default/chrome".source = pkgs.fetchFromGitHub {
-            owner = "debarchito";
-            repo = "parfait";
-            rev = "0510da5c2dd8c25c4b6697df2a5256bb2d4dd7b0";
-            hash = "sha256-dbagVxFANj0e8MzvNqyDGweH5zE0HVzquYnOaH4J9FI=";
+          file.".librewolf/default/chrome".source = pkgs.applyPatches {
+            name = "parfait";
+            src = pkgs.fetchFromGitHub {
+              owner = "debarchito";
+              repo = "parfait";
+              rev = "0510da5c2dd8c25c4b6697df2a5256bb2d4dd7b0";
+              hash = "sha256-dbagVxFANj0e8MzvNqyDGweH5zE0HVzquYnOaH4J9FI=";
+            };
+            postPatch = ''
+              test -f userChrome.css
+              cat ${./librewolf/extendedUserChrome.css} >> userChrome.css
+            '';
           };
           activation.pywalfox-native-install-librewolf =
             lib.hm.dag.entryAfter [ "writeBoundary" ]
