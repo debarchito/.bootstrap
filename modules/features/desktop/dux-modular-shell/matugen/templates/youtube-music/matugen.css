@@ -1797,7 +1797,12 @@ ytmusic-search-box yt-icon svg path {
 }
 
 ytmusic-nav-bar .logo img,
-ytmusic-nav-bar ytmusic-logo img { filter: invert(1) hue-rotate(180deg) !important; } */
+ytmusic-nav-bar ytmusic-logo img {
+  filter:
+    invert({{ mode | replace: "dark", "0" | replace: "light", "1" }})
+    hue-rotate(calc({{ mode | replace: "dark", "0" | replace: "light", "1" }} * 180deg))
+    !important;
+}
 
 tp-yt-paper-toast, ytmusic-notification-text-renderer, yt-notification-action-renderer {
   background-color: var(--ctp-mantle) !important;
@@ -1826,4 +1831,11 @@ ytmusic-player-bar #progress-bar .ytmusic-player-bar[class*="tooltip"],
 ytmusic-player-bar .subtitle,
 ytmusic-player-bar yt-formatted-string.byline {
   color: var(--ctp-subtext1) !important;
+}
+
+ytmusic-player-bar .middle-controls-buttons,
+ytmusic-player-bar .middle-controls-buttons * {
+  color: var(--ctp-text) !important;
+  fill: currentColor !important;
+  --iron-icon-fill-color: var(--ctp-text) !important;
 }
