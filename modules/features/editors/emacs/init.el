@@ -591,10 +591,34 @@
   (add-to-list 'meow-mode-state-list '(grep-edit-mode . normal))
   (add-to-list 'meow-mode-state-list '(occur-edit-mode . normal))
   (add-to-list 'meow-mode-state-list '(consult-jj-diff-mode . motion))
+  (defvar-local my/meow-return-state nil)
   (defun my/meow-normal ()
     (interactive)
-    (meow-insert-exit))
-  (define-key meow-insert-state-keymap (kbd "C-<escape>") #'my/meow-normal)
+    (cond
+     ((meow-beacon-mode-p)
+      (meow--cancel-second-selection)
+      (meow--beacon-remove-overlays)
+      (meow--switch-state 'normal))
+     ((meow-motion-mode-p)
+      (setq my/meow-return-state 'motion)
+      (meow--switch-state 'normal))
+     ((meow-insert-mode-p)
+      (unless (eq meow--beacon-defining-kbd-macro 'quick)
+        (setq my/meow-return-state 'insert))
+      (meow-insert-exit))
+     ((and (meow-normal-mode-p) my/meow-return-state)
+      (if (eq my/meow-return-state 'insert)
+          (call-interactively
+           (or (command-remapping #'meow-insert) #'meow-insert))
+        (meow--switch-state 'motion))
+      (setq my/meow-return-state nil))
+     (t (meow-insert-exit))))
+  (keymap-global-set "C-<escape>" #'my/meow-normal)
+  (dolist (map (list meow-insert-state-keymap
+                     meow-normal-state-keymap
+                     meow-motion-state-keymap))
+    (keymap-set map "C-<escape>" #'my/meow-normal))
+
   (meow-global-mode 1))
 
 (defun my/meow-beacon-faces (&rest _)
