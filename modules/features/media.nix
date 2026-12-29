@@ -120,8 +120,7 @@
       config = lib.mkIf config.media.daw.enable {
         home = {
           packages = [
-            pkgs.yabridge
-            pkgs.yabridgectl
+            pkgs.vstbridge
 
             (pkgs.symlinkJoin {
               name = "reaper-wrapped";

@@ -22,6 +22,23 @@
         "type": "github"
       }
     },
+    "ara-api-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1762430266,
+        "narHash": "sha256-oyKfVUMHB4GVqbZi8YblhgQfrfmVKQJ4LeffON793ns=",
+        "owner": "Celemony",
+        "repo": "ARA_API",
+        "rev": "65ec5c43b943a48cb5446f448a0492db6af8534b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Celemony",
+        "repo": "ARA_API",
+        "rev": "65ec5c43b943a48cb5446f448a0492db6af8534b",
+        "type": "github"
+      }
+    },
     "bdwgc": {
       "flake": false,
       "locked": {
@@ -1115,6 +1132,7 @@
     "root": {
       "inputs": {
         "aagl": "aagl",
+        "ara-api-src": "ara-api-src",
         "dcal": "dcal",
         "determinate": "determinate",
         "dfiles": "dfiles",
@@ -1142,6 +1160,7 @@
         "nur": "nur",
         "pinentry-dms": "pinentry-dms",
         "treefmt-nix": "treefmt-nix_2",
+        "vstbridge-src": "vstbridge-src",
         "waydroid-script": "waydroid-script",
         "wiiudownloader": "wiiudownloader"
       }
@@ -1257,6 +1276,23 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "vstbridge-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798284830,
+        "narHash": "sha256-A9LSEcazPLr6+GA3a0i+2xgC7R+hcPxcIxKAIBDHAWY=",
+        "owner": "rations",
+        "repo": "vstbridge",
+        "rev": "498dc60ca1978c4dc98b3ac91f4e32dd5d40ed22",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rations",
+        "ref": "v0.0.8",
+        "repo": "vstbridge",
         "type": "github"
       }
     },
