@@ -846,7 +846,7 @@
           "enabled": true,
           "showWorkspaceIndex": true,
           "showWorkspaceName": true,
-          "showWorkspacePadding": true,
+          "showWorkspacePadding": false,
           "showWorkspaceApps": true,
           "maxWorkspaceIcons": 10,
           "workspaceAppIconSizeOffset": 2,
@@ -896,7 +896,10 @@
           "enabled": true,
           "clockDateOrder": "dateFirst",
           "clockNotificationBadge": true,
-          "clockCompactMode": false
+          "clockCompactMode": false,
+          "clockShowTimezone": false,
+          "clockSecondaryTimezone": "Asia/Tokyo",
+          "clockSecondaryTimezoneLabel": ""
         }
       ],
       "rightWidgets": [
@@ -1010,7 +1013,7 @@
       "iconScale": 1,
       "useOverlayLayer": false,
       "hoverPopouts": false,
-      "batteryColorMode": "lowcharging",
+      "batteryColorMode": "theme",
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": true,
       "attachToScreenEdge": false,
@@ -1186,7 +1189,7 @@
       "iconScale": 1,
       "useOverlayLayer": false,
       "hoverPopouts": false,
-      "batteryColorMode": "lowcharging",
+      "batteryColorMode": "theme",
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": false,
       "attachToScreenEdge": false,
@@ -1267,5 +1270,5 @@
   "frameLauncherEmergeSide": "top",
   "frameLauncherArcExtender": true,
   "frameLauncherEdgeHover": false,
-  "configVersion": 54
+  "configVersion": 55
 }

@@ -1,5 +1,12 @@
-{ inputs, moduleWithSystem, ... }:
 {
+  lib,
+  inputs,
+  moduleWithSystem,
+  ...
+}:
+{
+  flake-file.inputs.nixpkgs-1.url = lib.mkDefault "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
+
   perSystem =
     { system, ... }:
     {
@@ -40,10 +47,10 @@
             neuralrack
             niri-bibata-cursor-writer
             nix-output-monitor
-            obs-studio
             pinentry-dms
             prismlauncher
             prismlauncher-unwrapped
+            pywalfox-native
             qt6ct
             ratatouille
             reaper

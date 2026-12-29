@@ -146,9 +146,8 @@ in
           builtins.attrValues {
             inherit (pkgs)
               android-tools
-              aseprite
+              # aseprite
               bottles
-              # bubblewrap
               calculate-hash-section
               duckdb
               ffmpeg
@@ -159,7 +158,7 @@ in
               krita
               ladybird
               niri-bibata-cursor-writer
-              nix-alien
+              # nix-alien
               nix-prefetch-github
               pear-desktop
               pika-backup
