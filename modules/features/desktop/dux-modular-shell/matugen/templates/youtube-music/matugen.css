@@ -1839,3 +1839,8 @@ ytmusic-player-bar .middle-controls-buttons * {
   fill: currentColor !important;
   --iron-icon-fill-color: var(--ctp-text) !important;
 }
+
+#hover-time-info.ytmusic-player-bar {
+  background: var(--ctp-crust) !important;
+  color: var(--ctp-text) !important;
+}
