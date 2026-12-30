@@ -898,8 +898,9 @@
           "clockNotificationBadge": true,
           "clockCompactMode": false,
           "clockShowTimezone": false,
-          "clockSecondaryTimezone": "Asia/Tokyo",
-          "clockSecondaryTimezoneLabel": ""
+          "clockSecondaryTimezone": "",
+          "clockSecondaryTimezoneLabel": "",
+          "clockTooltipTimezones": []
         }
       ],
       "rightWidgets": [

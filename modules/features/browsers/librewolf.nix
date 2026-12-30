@@ -157,11 +157,7 @@
                 }
                 {
                   name = "Nitter";
-                  url = "https://nitter.meowing.monster";
-                }
-                {
-                  name = "Invidious";
-                  url = "https://inv.nadeko.net";
+                  url = "https://nitter.catsarch.com";
                 }
                 {
                   name = "Nix Channel Status";
