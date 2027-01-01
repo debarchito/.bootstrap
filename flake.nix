@@ -8,10 +8,6 @@
       url = "github:ezKEa/aagl-gtk-on-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ara-api-src = {
-      url = "github:Celemony/ARA_API/65ec5c43b943a48cb5446f448a0492db6af8534b";
-      flake = false;
-    };
     dcal = {
       url = "github:duxlabs-dev/dux-calendar";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -94,10 +90,6 @@
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    vstbridge-src = {
-      url = "github:rations/vstbridge/v0.0.8";
-      flake = false;
     };
     waydroid-script.url = "github:casualsnek/waydroid_script";
     wiiudownloader = {

@@ -22,23 +22,6 @@
         "type": "github"
       }
     },
-    "ara-api-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1762430266,
-        "narHash": "sha256-oyKfVUMHB4GVqbZi8YblhgQfrfmVKQJ4LeffON793ns=",
-        "owner": "Celemony",
-        "repo": "ARA_API",
-        "rev": "65ec5c43b943a48cb5446f448a0492db6af8534b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Celemony",
-        "repo": "ARA_API",
-        "rev": "65ec5c43b943a48cb5446f448a0492db6af8534b",
-        "type": "github"
-      }
-    },
     "bdwgc": {
       "flake": false,
       "locked": {
@@ -141,11 +124,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798599593,
-        "narHash": "sha256-AiIcXbNIjb6fpEDRq1bAhQHfSuLgttvFaBvDdhUuGhE=",
+        "lastModified": 1798819753,
+        "narHash": "sha256-N3jGSO4FsgSzln88bS2A4WtDdUG2b+HsDSEism55l5A=",
         "owner": "duxlabs-dev",
         "repo": "dux-calendar",
-        "rev": "d1ae2473824fee33e615c10036fbe6f56433eac2",
+        "rev": "e5082f38e1b45f5ac77bd53897936d984d6baab7",
         "type": "github"
       },
       "original": {
@@ -220,11 +203,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798740257,
-        "narHash": "sha256-chrjYLWJa2Ks57qB1MnWxEhtVJEQGwYZFpinwnJ3JgQ=",
+        "lastModified": 1798819565,
+        "narHash": "sha256-QMHCevs8SLxu8Venns44o/a+k9rnEuGvm8/XHscKMVg=",
         "owner": "duxlabs-dev",
         "repo": "dux-files",
-        "rev": "33d7da2a2cc3879703e3e1949e85e3ff592896d8",
+        "rev": "8b8541a8a216659b8065c066834ff104ae1861e9",
         "type": "github"
       },
       "original": {
@@ -240,11 +223,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798433169,
-        "narHash": "sha256-NfluXE+j5nLGPmJlYmrewqviT4dCiUHjTiBnbSvFtS0=",
+        "lastModified": 1798814665,
+        "narHash": "sha256-2aA/3AHS8VjDmionG/x6irx07aEUF3V95mr16kkVz9Y=",
         "owner": "duxlabs-dev",
         "repo": "dux-gop",
-        "rev": "58eb623b1cf035179ec7e93549dcfa079577f97b",
+        "rev": "c5c471280bf8996d8cb4fece36223c431128bb05",
         "type": "github"
       },
       "original": {
@@ -283,11 +266,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798753510,
-        "narHash": "sha256-ZnLZgm9AJG18IjzdoWp6DuVFrvgw+I2gP7PXEAL/Uxw=",
+        "lastModified": 1798820013,
+        "narHash": "sha256-YD3wWPHPi0PDjSRuVPDOOXqps6PF/dmOSRn0iNM03yU=",
         "owner": "duxlabs-dev",
         "repo": "dux-shell",
-        "rev": "381d3a3c6c5caf52544465ad07d763eb82e6be28",
+        "rev": "3aebd8421a0a04b797da8772980a0a92d7d00c40",
         "type": "github"
       },
       "original": {
@@ -387,11 +370,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1798756624,
-        "narHash": "sha256-1Uf6VxCknFOOCbXfu3ogyfqe6VQWgSpQFKVZ5ofPHkc=",
+        "lastModified": 1798784533,
+        "narHash": "sha256-4TV4eW09cz100y1blYYLSx61ekI+bMxKq+OcAv4IImE=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "0aedf8d827f9ba63818630dcfea0bc53f08c3e08",
+        "rev": "160bef5c5ff555d90ef1354b6559007baa29ab0e",
         "type": "github"
       },
       "original": {
@@ -683,11 +666,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798751262,
-        "narHash": "sha256-oXx9mGY3c/yg5FSUNKmTjdo1GwPdfuEC5AdbreGkY1U=",
+        "lastModified": 1798820132,
+        "narHash": "sha256-tBHsWAeLIyAuucOj0GhxG9T0KZJMZKKt1rNzuSr4sCs=",
         "owner": "modem-dev",
         "repo": "hunk",
-        "rev": "c560cdc29bfe1f76c6664aa2294afa47d8d952ee",
+        "rev": "123f91aff62ddee0b0bf683f1d39dbf3d0102161",
         "type": "github"
       },
       "original": {
@@ -1111,11 +1094,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798771413,
-        "narHash": "sha256-2A/R/utgbKD5Hac/DR+HqcV8O4yaNu3FMfLfJ5P80wQ=",
+        "lastModified": 1798819424,
+        "narHash": "sha256-0ggCNhMYrIN6LwGJjSUiqKj4XM23Lp3hojv7WZz8Hmw=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "2672f4b5150dd728f31c6ec3fb9c3fa7379aba8e",
+        "rev": "d7df2cec2f5bbb7de5bf1c03139b022fb04fc54c",
         "type": "github"
       },
       "original": {
@@ -1148,7 +1131,6 @@
     "root": {
       "inputs": {
         "aagl": "aagl",
-        "ara-api-src": "ara-api-src",
         "dcal": "dcal",
         "determinate": "determinate",
         "dfiles": "dfiles",
@@ -1177,7 +1159,6 @@
         "nur": "nur",
         "pinentry-dms": "pinentry-dms",
         "treefmt-nix": "treefmt-nix_2",
-        "vstbridge-src": "vstbridge-src",
         "waydroid-script": "waydroid-script",
         "wiiudownloader": "wiiudownloader"
       }
@@ -1293,23 +1274,6 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "vstbridge-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798284830,
-        "narHash": "sha256-A9LSEcazPLr6+GA3a0i+2xgC7R+hcPxcIxKAIBDHAWY=",
-        "owner": "rations",
-        "repo": "vstbridge",
-        "rev": "498dc60ca1978c4dc98b3ac91f4e32dd5d40ed22",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rations",
-        "ref": "v0.0.8",
-        "repo": "vstbridge",
         "type": "github"
       }
     },

@@ -120,7 +120,8 @@
       config = lib.mkIf config.media.daw.enable {
         home = {
           packages = [
-            pkgs.vstbridge
+            pkgs.yabridge
+            pkgs.yabridgectl
 
             (pkgs.symlinkJoin {
               name = "reaper-wrapped";
@@ -135,8 +136,8 @@
           ];
 
           file = {
-            ".clap/Cardinal.clap".source = "${pkgs.cardinal}/lib/clap/Cardinal.clap";
-            ".clap/DragonflyReverb.clap".source = "${pkgs.dragonfly-reverb}/lib/clap";
+            # ".clap/Cardinal.clap".source = "${pkgs.cardinal}/lib/clap/Cardinal.clap";
+            # ".clap/DragonflyReverb.clap".source = "${pkgs.dragonfly-reverb}/lib/clap";
             ".clap/LSPPlugins.clap".source = "${pkgs.lsp-plugins}/lib/clap";
             ".clap/SurgeXT.clap".source = "${pkgs.surge-xt}/lib/clap";
             ".clap/TONE3000.clap".source = "${pkgs.tone3000}/lib/clap";
@@ -146,10 +147,10 @@
 
         xdg.configFile = {
           "TONE3000/Presets/Factory".source = "${pkgs.tone3000}/presets";
-          #   "REAPER/UserPlugins/reaper_reapack-x86_64.so".source =
-          #     "${pkgs.reaper-reapack-extension}/UserPlugins/reaper_reapack-x86_64.so";
-          #   "REAPER/UserPlugins/reaper_sws-x86_64.so".source =
-          #     "${pkgs.reaper-sws-extension}/UserPlugins/reaper_sws-x86_64.so";
+          "REAPER/UserPlugins/reaper_reapack-x86_64.so".source =
+            "${pkgs.reaper-reapack-extension}/UserPlugins/reaper_reapack-x86_64.so";
+          "REAPER/UserPlugins/reaper_sws-x86_64.so".source =
+            "${pkgs.reaper-sws-extension}/UserPlugins/reaper_sws-x86_64.so";
         };
       };
     };

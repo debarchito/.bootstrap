@@ -56,7 +56,6 @@
             reaper
             sioyek
             tone3000
-            vstbridge
             wiiudownloader
             ;
         })
