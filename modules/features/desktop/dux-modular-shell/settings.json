@@ -452,27 +452,20 @@
       "showCount": true
     },
     {
-      "id": "quickTiles",
-      "enabled": true,
-      "w": 8,
-      "h": 1,
-      "instanceId": "mwx7nvmhq6xt575bfh665frbhv7czn",
-      "col": 0,
-      "row": 6
-    },
-    {
       "id": "doNotDisturb",
       "enabled": true,
       "w": 4,
       "h": 1,
-      "group": "mwx7nvmhq6xt575bfh665frbhv7czn"
+      "col": 0,
+      "row": 7
     },
     {
       "id": "builtin_vpn",
       "enabled": true,
       "w": 4,
       "h": 1,
-      "group": "mwx7nvmhq6xt575bfh665frbhv7czn"
+      "col": 0,
+      "row": 6
     },
     {
       "id": "bluetooth",
@@ -485,44 +478,50 @@
     {
       "id": "airplaneMode",
       "enabled": true,
-      "w": 3.5,
+      "w": 4,
       "h": 1,
-      "group": "mwx7nvmhq6xt575bfh665frbhv7czn"
+      "col": 4,
+      "row": 7
     },
     {
       "id": "darkMode",
       "enabled": true,
       "w": 4,
       "h": 1,
-      "group": "mwx7nvmhq6xt575bfh665frbhv7czn"
+      "col": 0,
+      "row": 8
     },
     {
       "id": "nightMode",
       "enabled": true,
       "w": 4,
       "h": 1,
-      "group": "mwx7nvmhq6xt575bfh665frbhv7czn"
+      "col": 4,
+      "row": 8
     },
     {
       "id": "colorPicker",
       "enabled": true,
       "w": 4,
       "h": 1,
-      "group": "mwx7nvmhq6xt575bfh665frbhv7czn"
+      "col": 0,
+      "row": 9
     },
     {
       "id": "plugin_dankKDEConnect",
       "enabled": true,
-      "w": 2.5,
+      "w": 4,
       "h": 1,
-      "group": "mwx7nvmhq6xt575bfh665frbhv7czn"
+      "col": 4,
+      "row": 6
     },
     {
       "id": "builtin_cups",
       "enabled": true,
-      "w": 3.5,
+      "w": 4,
       "h": 1,
-      "group": "mwx7nvmhq6xt575bfh665frbhv7czn"
+      "col": 4,
+      "row": 9
     }
   ],
   "bluetoothMprisEnabled": true,
@@ -711,7 +710,7 @@
       "hostname": false
     },
     "wallpaper": {
-      "layout": "paged"
+      "layout": "carousel"
     },
     "calendar": {
       "weekends": true

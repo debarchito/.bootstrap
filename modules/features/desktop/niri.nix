@@ -161,7 +161,7 @@
                 ''
                   PREFIX="$HOME/.local"
                   REPO_URL='https://github.com/duxlabs-dev/dux-icons.git'
-                  REPO_REV='01de0dd6ceba8d6b5570a9dab116ec65d6f6169d'
+                  REPO_REV='20de38b4155398259b3cae0aee00a34985878850'
                   STAMP="$PREFIX/share/dux-icons/.rev"
 
                   export PATH='${
@@ -195,8 +195,8 @@
                 # bash
                 ''
                   OUTPUT_DIR="$HOME/.local/share/icons"
-                  DARK_THEME='https://github.com/SakibShahariar/material-bibata-cursor/releases/download/v1.5.0/bibata-material-dark-v1.5.0.tar.gz'
-                  LIGHT_THEME='https://github.com/SakibShahariar/material-bibata-cursor/releases/download/v1.5.0/bibata-material-light-v1.5.0.tar.gz'
+                  DARK_THEME='https://github.com/SakibShahariar/material-bibata-cursor/releases/download/v1.6.0/bibata-material-dark-v1.6.0.tar.gz'
+                  LIGHT_THEME='https://github.com/SakibShahariar/material-bibata-cursor/releases/download/v1.6.0/bibata-material-light-v1.6.0.tar.gz'
                   CURL="${lib.getExe pkgs.curl}"
                   TAR="${lib.getExe pkgs.gnutar}"
 
@@ -224,8 +224,8 @@
                     "$CURL" -sSL "$LIGHT_THEME" -o "$TMP_DIR/LIGHT_THEME.tar.gz"
                     "$TAR" -xzf "$TMP_DIR/LIGHT_THEME.tar.gz" -C "$TMP_DIR"
                     
-                    mv "$TMP_DIR"/bibata-material-dark-v1.5.0/* "$OUTPUT_DIR/"
-                    mv "$TMP_DIR"/bibata-material-light-v1.5.0/* "$OUTPUT_DIR/"
+                    mv "$TMP_DIR"/bibata-material-dark-v1.6.0/* "$OUTPUT_DIR/"
+                    mv "$TMP_DIR"/bibata-material-light-v1.6.0/* "$OUTPUT_DIR/"
 
                     echo "[+] Successfully installed bibata-material-cursors."
                   fi
